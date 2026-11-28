@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "join2"))
-from agents.population import make_population  # noqa: E402
+from agents.population import population_from_meta  # noqa: E402
 from send_to_amplitude import events_for, WEEK_START  # noqa: E402
 from join1.measure import measure, per_agent  # noqa: E402
 from datetime import timedelta  # noqa: E402
@@ -39,7 +39,7 @@ def build_rows(seed=42):
     meta = (json.loads(meta_path.read_text()) if meta_path.exists() else
             {"agents": len({r["agent"] for r in reactions}), "seed": seed, "holdout": 0.0})
     # Same population as the run, silent group included (same call as join1/measure.py).
-    agents = make_population(meta["agents"], meta["seed"], meta["holdout"])
+    agents = population_from_meta(meta)
     run_tag = "w1"  # one canonical id per simulated week
 
     events = []

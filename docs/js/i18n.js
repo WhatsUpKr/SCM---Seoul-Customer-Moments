@@ -385,6 +385,8 @@ const ko = {
 const KO_DATA = {
   "20s": "20대", "30s": "30대", "40s": "40대", "50s": "50대", "60+": "60대 이상",
   "lives alone": "1인 가구", "couple": "2인 가구(커플)", "family with kids": "자녀가 있는 가족", "with parents": "부모님과 거주",
+  "lives with a partner": "부부 가구", "lives with a partner and children": "부부와 자녀", "single parent living with children": "한부모와 자녀",
+  "three generations under one roof": "3세대 가구", "shares a home with relatives or others": "친척·지인과 함께 사는 가구",
   "nothing special this week": "특별한 일 없음", "just moved to a new apartment": "새 아파트로 막 이사함", "payday was yesterday": "어제가 월급날",
   "preparing for an exam": "시험 준비 중", "a friend's wedding next weekend": "다음 주말에 친구 결혼식", "busy period at work, little free time": "회사가 바빠 여유가 없음",
   "recovering from a cold": "감기에서 회복 중",

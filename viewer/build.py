@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from agents.population import make_population  # noqa: E402
+from agents.population import population_from_meta  # noqa: E402
 from join1.measure import BASE_BUY, CLICK_LIFT, EXIT_KEEP, measure, per_agent  # noqa: E402
 
 
@@ -22,7 +22,7 @@ def build(tag: str = "live") -> dict:
     meta_path = out / f"join1_{tag}_meta.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else \
         {"agents": len({r["agent"] for r in reactions}), "seed": 42, "holdout": 0.0}
-    agents = make_population(meta["agents"], meta["seed"], meta["holdout"])
+    agents = population_from_meta(meta)
     messages = json.loads((ROOT / "join1" / "messages.json").read_text())
     report_path = out / f"join1_{tag}_report.json"
     report = json.loads(report_path.read_text()) if report_path.exists() else {}

@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from agents.population import make_population  # noqa: E402
+from agents.population import population_from_meta  # noqa: E402
 
 ENDPOINT = "https://api.eu.amplitude.com/2/httpapi"  # EU data region
 SEGMENT_ENDPOINT = "https://api.segment.io/v1/batch"  # Segment free plan: US ingestion
@@ -127,12 +127,14 @@ def main():
     p.add_argument("--via", choices=["direct", "segment"], default="direct")
     args = p.parse_args()
 
-    path = ROOT / "results" / "join1_live_reactions.json"
-    if not path.exists():
-        path = ROOT / "results" / "join1_dry_reactions.json"
+    tag = "live" if (ROOT / "results" / "join1_live_reactions.json").exists() else "dry"
+    path = ROOT / "results" / f"join1_{tag}_reactions.json"
     reactions = json.loads(path.read_text())
     messages = json.loads((ROOT / "join1" / "messages.json").read_text())
-    agents = make_population(len({r["agent"] for r in reactions}), args.seed)
+    meta_path = ROOT / "results" / f"join1_{tag}_meta.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else \
+        {"agents": len({r["agent"] for r in reactions}), "seed": args.seed, "holdout": 0.0}
+    agents = population_from_meta(meta)
     run_tag = ("seg" if args.via == "segment" else "") + os.environ.get("GITHUB_RUN_ID", "local")[-6:]
 
     events = events_for(reactions, agents, messages, run_tag)

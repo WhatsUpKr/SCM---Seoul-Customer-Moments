@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from agents.population import make_population  # noqa: E402
+from agents.population import POPULATION, make_population, population_from_meta  # noqa: E402
 from agents.fatigue import expected_exit, opt_out_probability  # noqa: E402
 
 MODEL = "claude-haiku-5-5"
@@ -189,7 +189,7 @@ def reanalyse():
     out_dir = ROOT / "results"
     meta = json.loads((out_dir / "join1_live_meta.json").read_text())
     reactions = json.loads((out_dir / "join1_live_reactions.json").read_text())
-    agents = make_population(meta["agents"], meta["seed"], meta["holdout"])
+    agents = population_from_meta(meta)
     messages = json.loads((ROOT / "join1" / "messages.json").read_text())
     report = analyse(agents, messages, reactions)
     (out_dir / "join1_live_report.json").write_text(json.dumps(report, indent=1))
@@ -274,7 +274,7 @@ def main():
     out_dir.mkdir(exist_ok=True)
     tag = "dry" if args.dry_run else "live"
     (out_dir / f"join1_{tag}_meta.json").write_text(json.dumps(
-        {"agents": args.agents, "seed": args.seed, "holdout": args.holdout,
+        {"agents": args.agents, "seed": args.seed, "holdout": args.holdout, "population": POPULATION,
          "optout_scenario": os.environ.get("SCM_OPTOUT", "conservative")}))
     (out_dir / f"join1_{tag}_reactions.json").write_text(json.dumps(reactions, indent=1, ensure_ascii=False))
     (out_dir / f"join1_{tag}_report.json").write_text(json.dumps(report, indent=1))

@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from agents.population import make_population  # noqa: E402
+from agents.population import population_from_meta  # noqa: E402
 
 # ASSUMPTIONS (hand-written purchase rule, to be challenged):
 BASE_BUY = 0.03        # someone with no plan still shops this week
@@ -106,7 +106,7 @@ def main():
     meta_path = out / f"join1_{tag}_meta.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else \
         {"agents": len({r["agent"] for r in reactions}), "seed": 42, "holdout": 0.0}
-    agents = make_population(meta["agents"], meta["seed"], meta["holdout"])
+    agents = population_from_meta(meta)
     rep = measure(agents, reactions, meta["seed"])
     rep["run"] = tag
     (out / f"measure_{tag}_report.json").write_text(json.dumps(rep, indent=1))

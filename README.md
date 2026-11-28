@@ -82,6 +82,7 @@ Earlier runs: 15 Nov 2026 (300 agents, one attempt per call): click attribution 
 - [x] **Join 2** — reactions replayed as events: script → Segment → Amplitude (`join2/send_to_amplitude.py`)
 - [x] **Measurement check** — clicks vs silent group vs the truth (`join1/measure.py`)
 - [x] **Replay page** (`docs/`) with a playable silence test, and tests for both the world and the page (`tests/`)
+- [x] **Population calibrated on KOSIS** — district × householder age × household type, 2025 census (`agents/population.py`, `data/`)
 - [x] **Join 3** — events and orders → BigQuery, two datasets kept apart: what the brand sees (`scm_brand`: customers with their control-group flag, events, orders) and the hidden truth used to grade it (`scm_truth`). The load recomputes click attribution and the control-group estimate in SQL and stops if they differ from the report (`join3/load_bigquery.py`)
 - [ ] Join 4 — BigQuery → Hightouch → OneSignal
 - [ ] Join 5 — message → agent inbox → reaction
@@ -100,7 +101,8 @@ Earlier runs: 15 Nov 2026 (300 agents, one attempt per call): click attribution 
 - **Purchases follow a hand-written rule** (top of `join1/measure.py`). Who "was going to shop anyway" is drawn as 15% plus half the agent's trust: 41% of messaged agents in this run. An assumption, not a benchmark.
 - **Push opt-out rate is an assumption.** The only public figure found is stated intent (12% after one push a week). Used per message it removed 37% of agents in a week. The default is now a tenth of it, flagged in `agents/fatigue.py`, until an observed rate replaces it.
 - **KakaoTalk opt-out rate:** no public benchmark found; set equal to email.
-- Population traits are uniform placeholders. Calibration on KOSIS (age, district, household) comes next.
+- **Population (from the next run):** each agent is one household seen through its householder. District, householder age band and household type are drawn together from the 2025 census of the six districts: 1,253,627 households, 41% living alone, 33% with a householder aged 60 or over (KOSIS, 인구총조사, table [DT_1JC1517](https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1JC1517), counts saved in `data/kosis_households_2025.json`; values KOSIS suppresses count as 0). The runs up to 28 Nov 2026 used uniform placeholders; each run records its version in its meta file and is always rebuilt with it.
+- **Still uniform:** price sensitivity, trust, message fatigue and life moments are not calibrated, so a 70-year-old can still be "preparing for an exam".
 - **On the page**, the map, the daily walks and the Saturday shopping trip are staging. Reactions, thoughts and hidden traits come from the run.
 
 ## How the page is made
