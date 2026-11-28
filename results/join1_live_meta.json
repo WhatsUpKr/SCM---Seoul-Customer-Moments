@@ -1,1 +1,1 @@
-{"agents": 300, "seed": 42, "holdout": 0.2, "optout_scenario": "conservative"}
+{"agents": 30, "seed": 42, "holdout": 0.0, "optout_scenario": "conservative"}

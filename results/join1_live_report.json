@@ -2,60 +2,57 @@
  "spread": {
   "m1_promo": {
    "counts": {
-    "ignore": 88,
-    "open_only": 54,
-    "open_and_click": 95,
-    "error": 3,
-    "unsubscribe": 1
+    "ignore": 10,
+    "open_and_click": 14,
+    "open_only": 6
    },
-   "top_share": 0.39
+   "top_share": 0.47
   },
   "m2_reminder": {
    "counts": {
-    "ignore": 42,
-    "open_and_click": 59,
-    "unsubscribe": 96,
-    "error": 19,
-    "open_only": 24
+    "unsubscribe": 8,
+    "ignore": 6,
+    "open_only": 6,
+    "open_and_click": 8,
+    "error": 2
    },
-   "top_share": 0.4
+   "top_share": 0.27
   },
   "m3_moment": {
    "counts": {
-    "ignore": 75,
-    "unsubscribe": 116,
-    "open_and_click": 7,
-    "open_only": 27,
-    "error": 13
+    "unsubscribe": 11,
+    "ignore": 10,
+    "error": 2,
+    "open_and_click": 2,
+    "open_only": 4
    },
-   "top_share": 0.49
+   "top_share": 0.38
   },
   "m4_content": {
    "counts": {
-    "open_only": 73,
-    "ignore": 18,
-    "open_and_click": 39,
-    "unsubscribe": 92,
-    "error": 16
+    "unsubscribe": 6,
+    "open_only": 15,
+    "open_and_click": 6,
+    "ignore": 2
    },
-   "top_share": 0.39
+   "top_share": 0.52
   },
   "m5_third_push": {
    "counts": {
-    "ignore": 65,
-    "unsubscribe": 104,
-    "open_and_click": 31,
-    "error": 28,
-    "open_only": 10
+    "unsubscribe": 10,
+    "ignore": 9,
+    "open_and_click": 6,
+    "error": 3,
+    "open_only": 1
    },
-   "top_share": 0.44
+   "top_share": 0.34
   }
  },
  "sensitivity": {
-  "click_high_capital": 0.32,
-  "click_low_capital": 0.06
+  "click_high_capital": 0.42,
+  "click_low_capital": 0.0
  },
- "diversity": 0.15,
+ "diversity": 0.16,
  "verdict": [
   {
    "check": "spread: no message above 80% same reaction",
@@ -88,30 +85,30 @@
  ],
  "exits": {
   "low": {
-   "agents": 81,
-   "model_exit_rate": 0.07,
-   "hybrid_exit_rate": 0.01,
+   "agents": 13,
+   "model_exit_rate": 0.0,
+   "hybrid_exit_rate": 0.0,
    "baseline_exit_rate": 0.01
   },
   "medium": {
-   "agents": 80,
-   "model_exit_rate": 0.51,
-   "hybrid_exit_rate": 0.09,
+   "agents": 7,
+   "model_exit_rate": 0.57,
+   "hybrid_exit_rate": 0.14,
    "baseline_exit_rate": 0.04
   },
   "high": {
-   "agents": 80,
+   "agents": 10,
    "model_exit_rate": 1.0,
-   "hybrid_exit_rate": 0.04,
+   "hybrid_exit_rate": 0.1,
    "baseline_exit_rate": 0.06
   },
   "all": {
-   "agents": 241,
-   "model_exit_rate": 0.53,
-   "hybrid_exit_rate": 0.05,
-   "baseline_exit_rate": 0.04
+   "agents": 30,
+   "model_exit_rate": 0.47,
+   "hybrid_exit_rate": 0.07,
+   "baseline_exit_rate": 0.03
   }
  },
- "unreadable_share": 0.066,
+ "unreadable_share": 0.048,
  "passed": 6
 }
