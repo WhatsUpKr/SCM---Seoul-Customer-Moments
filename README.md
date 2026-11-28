@@ -4,7 +4,7 @@ A toy Seoul where every resident is an AI agent with hidden traits. A fictional 
 
 ![The neighbourhood at noon: the message leaves the market, residents react, clicks thread back to the shop](docs/preview.jpg)
 
-**Open the page:** [`docs/`](docs/index.html) (GitHub Pages: `https://whatsupkr.github.io/SCM---Seoul-Customer-Moments/` once Pages is switched on). English and Korean.
+**Open the page:** https://whatsupkr.github.io/SCM---Seoul-Customer-Moments/ (source in [`docs/`](docs/index.html)). English and Korean.
 
 **This is a simulation.** No real customer data. It says nothing about real customers.
 
@@ -23,7 +23,7 @@ In real CRM you never see what would have happened without the message. Here you
 
 So this world is a test bench for **measurement methods**. The truth is known. The question is which method finds it.
 
-## What the run of 15 Nov 2026 shows
+## What the run of 28 Nov 2026 shows
 
 300 agents, 5 messages in one week, 59 of them drawn at random and kept silent. Three questions a CRM lead asks, what the run answers, and what it cannot.
 
@@ -31,12 +31,12 @@ So this world is a test bench for **measurement methods**. The truth is known. T
 
 | Method | Purchases credited to the messages | Who can compute it |
 |---|---|---|
-| Click attribution | 87 | the brand: orders + clicks |
-| Silent control group | 10 (95% range −24 to +44) | the brand: orders + who was kept silent |
-| The truth | 1 (2 caused, 1 lost to an unsubscribe) | only this simulation |
+| Click attribution | 91 | the brand: orders + clicks |
+| Silent control group | 12 (95% range −21.8 to +45.8) | the brand: orders + who was kept silent |
+| The truth | 3 (3 caused, none lost) | only this simulation |
 
-- **What it supports:** stop reading clicks as sales. 85 of the 87 click-and-buy agents were going to shop anyway.
-- **What 59 silent agents can and cannot do:** they cannot size the lift (the range runs from −24 to +44), but 87 sits outside that range. A small silent group is enough to reject click attribution, not to measure what the messages add.
+- **What it supports:** stop reading clicks as sales. 87 of the 91 click-and-buy agents were going to shop anyway.
+- **What 59 silent agents can and cannot do:** they cannot size the lift (the range runs from −21.8 to +45.8), but 91 sits outside that range. A small silent group is enough to reject click attribution, not to measure what the messages add.
 - **Why the clickers were already buyers:** agents that plan to shop are more engaged, as customers with intent are in real life. The world shows how each method behaves under that bias. It does not measure how strong the bias is in a real base.
 - **Checked twice:** both brand figures are recomputed in BigQuery from the brand's own tables (`join3/`) and must match `join1/measure.py`, or the load fails.
 
@@ -46,16 +46,16 @@ Wednesday, KakaoTalk: "Settling into a new home? We put together moving essentia
 
 | Recipients | Received | Clicked | Wanted to unsubscribe | Average annoyance |
 |---|---|---|---|---|
-| Had just moved | 30 | 7 | 11 | 4.4 / 10 |
-| Everyone else | 208 | 0 | 105 | 5.7 / 10 |
+| Had just moved | 30 | 10 | 10 | 4.5 / 10 |
+| Everyone else | 210 | 0 | 106 | 5.7 / 10 |
 
-- **What it supports:** send a life-moment message only on a moment signal. Every click came from the 30 who had just moved. For the other 208 it was pure cost.
+- **What it supports:** send a life-moment message only on a moment signal. Every click came from the 30 who had just moved. For the other 210 it was pure cost.
 - **Limit:** true by construction, since the persona says "just moved". It shows what targeting is worth, not how to detect the moment. A real brand needs a signal, such as a new delivery address; this world does not give the brand one yet.
 
 ### 3. When do customers leave?
 
-- Left to the model, 53% of messaged agents chose "unsubscribe" during the week. The prompt tells agents that unsubscribing is easy, which likely inflates it, and no real programme loses half its base in five messages.
-- So the model's choice is not used as is: dice anchored on a benchmark decide who actually leaves. Result: 5% left, against 4% for the benchmark alone.
+- Left to the model, 51% of messaged agents chose "unsubscribe" during the week. The prompt tells agents that unsubscribing is easy, which likely inflates it, and no real programme loses half its base in five messages.
+- So the model's choice is not used as is: dice anchored on a benchmark decide who actually leaves. Result: 4% left, the same as the benchmark alone.
 - The model's wish stays as a hidden signal ("wanted out, did not get round to it"). Read it as annoyance, not as a churn forecast.
 
 ### What a brand can actually see
@@ -72,9 +72,9 @@ Sources: [Braze, influenced opens](https://braze.com/docs/user_guide/analytics/t
 
 ### Data quality
 
-79 of 1,195 model answers (6.6%) were unreadable: empty or broken JSON. They count as delivered with no reaction, and one of the seven sanity checks fails because of them. From the next run, each call gets three attempts.
+38 of 1,199 model answers (3.2%) were unreadable: empty or broken JSON, even after three attempts per call. They count as delivered with no reaction. The sanity check asks for under 2%, so it still fails (6 of 7 pass).
 
-First run (30 agents, 12 Nov 2026): click attribution 12, truth 0.
+Earlier runs: 15 Nov 2026 (300 agents, one attempt per call): click attribution 87, silent group 10, truth 1, 6.6% unreadable. 12 Nov 2026 (30 agents): click attribution 12, truth 0.
 
 ## What is built
 
