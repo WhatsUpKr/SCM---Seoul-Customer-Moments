@@ -23,20 +23,20 @@ In real CRM you never see what would have happened without the message. Here you
 
 So this world is a test bench for **measurement methods**. The truth is known. The question is which method finds it.
 
-## What the run of 28 Nov 2026 shows
+## What the run of 28 Nov 2026 (afternoon) shows
 
-300 agents, 5 messages in one week, 59 of them drawn at random and kept silent. Three questions a CRM lead asks, what the run answers, and what it cannot.
+First run on the KOSIS-calibrated population. 300 households, 5 messages in one week, 59 of them drawn at random and kept silent. Three questions a CRM lead asks, what the run answers, and what it cannot.
 
 ### 1. How many sales did the week of messages create?
 
 | Method | Purchases credited to the messages | Who can compute it |
 |---|---|---|
-| Click attribution | 91 | the brand: orders + clicks |
-| Silent control group | 12 (95% range −21.8 to +45.8) | the brand: orders + who was kept silent |
+| Click attribution | 78 | the brand: orders + clicks |
+| Silent control group | 14.1 (95% range −19.2 to +47.5) | the brand: orders + who was kept silent |
 | The truth | 3 (3 caused, none lost) | only this simulation |
 
-- **What it supports:** stop reading clicks as sales. 87 of the 91 click-and-buy agents were going to shop anyway.
-- **What 59 silent agents can and cannot do:** they cannot size the lift (the range runs from −21.8 to +45.8), but 91 sits outside that range. A small silent group is enough to reject click attribution, not to measure what the messages add.
+- **What it supports:** stop reading clicks as sales. 73 of the 78 click-and-buy agents were going to shop anyway.
+- **What 59 silent agents can and cannot do:** they cannot size the lift (the range runs from −19.2 to +47.5), but 78 sits outside that range. A small silent group is enough to reject click attribution, not to measure what the messages add.
 - **Why the clickers were already buyers:** agents that plan to shop are more engaged, as customers with intent are in real life. The world shows how each method behaves under that bias. It does not measure how strong the bias is in a real base.
 - **Checked twice:** both brand figures are recomputed in BigQuery from the brand's own tables (`join3/`) and must match `join1/measure.py`, or the load fails.
 
@@ -46,16 +46,16 @@ Wednesday, KakaoTalk: "Settling into a new home? We put together moving essentia
 
 | Recipients | Received | Clicked | Wanted to unsubscribe | Average annoyance |
 |---|---|---|---|---|
-| Had just moved | 30 | 10 | 10 | 4.5 / 10 |
-| Everyone else | 210 | 0 | 106 | 5.7 / 10 |
+| Had just moved | 36 | 12 | 14 | 4.6 / 10 |
+| Everyone else | 204 | 0 | 109 | 5.7 / 10 |
 
-- **What it supports:** send a life-moment message only on a moment signal. Every click came from the 30 who had just moved. For the other 210 it was pure cost.
+- **What it supports:** send a life-moment message only on a moment signal. Every click came from the 36 who had just moved. For the other 204 it was pure cost.
 - **Limit:** true by construction, since the persona says "just moved". It shows what targeting is worth, not how to detect the moment. A real brand needs a signal, such as a new delivery address; this world does not give the brand one yet.
 
 ### 3. When do customers leave?
 
-- Left to the model, 51% of messaged agents chose "unsubscribe" during the week. The prompt tells agents that unsubscribing is easy, which likely inflates it, and no real programme loses half its base in five messages.
-- So the model's choice is not used as is: dice anchored on a benchmark decide who actually leaves. Result: 4% left, the same as the benchmark alone.
+- Left to the model, 54% of messaged agents chose "unsubscribe" during the week. The prompt tells agents that unsubscribing is easy, which likely inflates it, and no real programme loses half its base in five messages.
+- So the model's choice is not used as is: dice anchored on a benchmark decide who actually leaves. Result: 2% left, against 4% for the benchmark alone.
 - The model's wish stays as a hidden signal ("wanted out, did not get round to it"). Read it as annoyance, not as a churn forecast.
 
 ### What a brand can actually see
@@ -72,9 +72,9 @@ Sources: [Braze, influenced opens](https://braze.com/docs/user_guide/analytics/t
 
 ### Data quality
 
-38 of 1,199 model answers (3.2%) were unreadable: empty or broken JSON, even after three attempts per call. They count as delivered with no reaction. The sanity check asks for under 2%, so it still fails (6 of 7 pass).
+37 of 1,197 model answers (3.1%) were unreadable: empty or broken JSON, even after three attempts per call. They count as delivered with no reaction. The sanity check asks for under 2%, so it still fails (6 of 7 pass).
 
-Earlier runs: 15 Nov 2026 (300 agents, one attempt per call): click attribution 87, silent group 10, truth 1, 6.6% unreadable. 12 Nov 2026 (30 agents): click attribution 12, truth 0.
+Earlier runs, on the uniform placeholder population: 28 Nov 2026 morning: click attribution 91, silent group 12, truth 3. 15 Nov 2026 (300 agents, one attempt per call): click attribution 87, silent group 10, truth 1, 6.6% unreadable. 12 Nov 2026 (30 agents): click attribution 12, truth 0.
 
 ## What is built
 
@@ -98,10 +98,10 @@ Earlier runs: 15 Nov 2026 (300 agents, one attempt per call): click attribution 
 ## Known limits
 
 - **Built-in answers.** The persona tells the model about the agent's trust and shopping plan, so "loyal agents click more" is true by construction. The world can test a method. It cannot discover customer behaviour.
-- **Purchases follow a hand-written rule** (top of `join1/measure.py`). Who "was going to shop anyway" is drawn as 15% plus half the agent's trust: 41% of messaged agents in this run. An assumption, not a benchmark.
+- **Purchases follow a hand-written rule** (top of `join1/measure.py`). Who "was going to shop anyway" is drawn as 15% plus half the agent's trust: 39% of messaged agents in this run. An assumption, not a benchmark.
 - **Push opt-out rate is an assumption.** The only public figure found is stated intent (12% after one push a week). Used per message it removed 37% of agents in a week. The default is now a tenth of it, flagged in `agents/fatigue.py`, until an observed rate replaces it.
 - **KakaoTalk opt-out rate:** no public benchmark found; set equal to email.
-- **Population (from the next run):** each agent is one household seen through its householder. District, householder age band and household type are drawn together from the 2025 census of the six districts: 1,253,627 households, 41% living alone, 33% with a householder aged 60 or over (KOSIS, 인구총조사, table [DT_1JC1517](https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1JC1517), counts saved in `data/kosis_households_2025.json`; values KOSIS suppresses count as 0). The runs up to 28 Nov 2026 used uniform placeholders; each run records its version in its meta file and is always rebuilt with it.
+- **Population:** each agent is one household seen through its householder. District, householder age band and household type are drawn together from the 2025 census of the six districts: 1,253,627 households, 41% living alone, 33% with a householder aged 60 or over (KOSIS, 인구총조사, table [DT_1JC1517](https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1JC1517), counts saved in `data/kosis_households_2025.json`; values KOSIS suppresses count as 0). The runs up to the morning of 28 Nov 2026 used uniform placeholders; each run records its version in its meta file and is always rebuilt with it.
 - **Still uniform:** price sensitivity, trust, message fatigue and life moments are not calibrated, so a 70-year-old can still be "preparing for an exam".
 - **On the page**, the map, the daily walks and the Saturday shopping trip are staging. Reactions, thoughts and hidden traits come from the run.
 
