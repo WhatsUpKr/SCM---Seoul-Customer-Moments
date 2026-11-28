@@ -1,15 +1,15 @@
 {
  "messaged_agents": 241,
  "silent_agents": 59,
- "purchases_messaged": 110,
- "click_attributed": 91,
+ "purchases_messaged": 104,
+ "click_attributed": 78,
  "truth_caused": 3,
  "truth_destroyed": 0,
  "truth_net": 3,
- "holdout_estimate": 12.0,
+ "holdout_estimate": 14.1,
  "holdout_ci95": [
-  -21.8,
-  45.8
+  -19.2,
+  47.5
  ],
  "click_outside_ci95": true,
  "run": "live"
