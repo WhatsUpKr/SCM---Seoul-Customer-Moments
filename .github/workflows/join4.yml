@@ -1,0 +1,41 @@
+name: Join 4 - reverse ETL to OneSignal
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (rows rebuilt locally, nothing sent)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write   # GitHub OIDC token, exchanged with Google (no stored key)
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dry run
+        if: ${{ inputs.dry_run }}
+        run: python join4/sync_onesignal.py --dry-run
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        if: ${{ !inputs.dry_run }}
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/648930876760/locations/global/workloadIdentityPools/github/providers/scm-repo
+          service_account: scm-github@scm-seoul.iam.gserviceaccount.com
+      - name: Sync
+        if: ${{ !inputs.dry_run }}
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: |
+          set -o pipefail
+          pip install --quiet google-cloud-bigquery
+          python join4/sync_onesignal.py

@@ -2,7 +2,7 @@
 
 Two datasets, kept apart on purpose:
 - scm_brand: what a real brand's warehouse would hold. Customers' observable
-  profile and every event (delivered, opened, clicked, unsubscribed).
+  profile (with the new-delivery-address signal, agents/signals.py) and every event (delivered, opened, clicked, unsubscribed).
 - scm_truth: the simulation's hidden ground truth (relationship capital,
   fatigue, "would buy anyway", the model's annoyance). Never synced to any
   activation tool; only used to score the brand's guesses afterwards.
@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "join2"))
 from agents.population import population_from_meta  # noqa: E402
+from agents.signals import new_address_signal  # noqa: E402
 from send_to_amplitude import events_for, WEEK_START  # noqa: E402
 from join1.measure import measure, per_agent  # noqa: E402
 from datetime import timedelta  # noqa: E402
@@ -50,9 +51,12 @@ def build_rows(seed=42):
             "channel": e["event_properties"]["channel"], "insert_id": e["insert_id"],
         })
     # The brand draws its control group itself, so membership is part of what it knows.
+    # A new delivery address is something the brand sees; the move behind it is not (agents/signals.py).
+    seen_new_address = new_address_signal(agents, meta["seed"])
     customers = [{"user_id": f"scm_{run_tag}_{a.id}", "district": a.district,
                   "age_band": a.age_band, "household": a.household,
-                  "in_control_group": a.holdout} for a in agents]
+                  "in_control_group": a.holdout,
+                  "new_address_signal": seen_new_address[a.id]} for a in agents]
     # Orders: what the till records on Saturday, same rule as join1/measure.py.
     # The control group lives its silent week; everyone else the week as played.
     rows = {r["agent"]: r for r in per_agent(agents, reactions, meta["seed"])}

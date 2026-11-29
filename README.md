@@ -58,6 +58,18 @@ Wednesday, KakaoTalk: "Settling into a new home? We put together moving essentia
 - So the model's choice is not used as is: dice anchored on a benchmark decide who actually leaves. Result: 2% left, against 4% for the benchmark alone.
 - The model's wish stays as a hidden signal ("wanted out, did not get round to it"). Read it as annoyance, not as a churn forecast.
 
+### 4. Can the brand find the movers itself?
+
+The moving-house message only works on people who just moved, and no brand sees a move. It can see a side effect: a new delivery address. Join 3 now stores that signal in the brand's dataset, and Join 4 turns it into an audience:
+
+| Step | Where | What happens |
+|---|---|---|
+| Signal | `scm_brand.customers.new_address_signal` | the brand sees a new address for 60% of movers and 2% of everyone else (assumptions, `agents/signals.py`) |
+| Audience | one SQL query in BigQuery | new address and not in the silent group |
+| Activation | OneSignal tags, by external ID | `scm_moving_audience`, `scm_new_address`, `scm_control`, `scm_district` |
+
+In the run of 28 Nov: 35 customers show a new address (33 of them real movers), 26 form the audience once the silent group is set aside. The hidden truth is never read and never synced; a test fails if a hidden trait reaches a payload. No message is sent: the OneSignal app has no channel switched on. Sending the moving message to this audience only, and measuring what it saves, is Join 5.
+
 ### What a brand can actually see
 
 | Channel | Open | Click | Unsubscribe |
@@ -84,7 +96,7 @@ Earlier runs, on the uniform placeholder population: 28 Nov 2026 morning: click 
 - [x] **Replay page** (`docs/`) with a playable silence test, and tests for both the world and the page (`tests/`)
 - [x] **Population calibrated on KOSIS** — district × householder age × household type, 2025 census (`agents/population.py`, `data/`)
 - [x] **Join 3** — events and orders → BigQuery, two datasets kept apart: what the brand sees (`scm_brand`: customers with their control-group flag, events, orders) and the hidden truth used to grade it (`scm_truth`). The load recomputes click attribution and the control-group estimate in SQL and stops if they differ from the report (`join3/load_bigquery.py`)
-- [ ] Join 4 — BigQuery → Hightouch → OneSignal
+- [x] **Join 4** — reverse ETL: the warehouse builds the audiences in SQL, a script pushes them to OneSignal as tags (`join4/sync_onesignal.py`). It does what Hightouch or Census would do; Hightouch's free plan only accepts work email addresses
 - [ ] Join 5 — message → agent inbox → reaction
 
 ## How the world stays fair
@@ -100,6 +112,7 @@ Earlier runs, on the uniform placeholder population: 28 Nov 2026 morning: click 
 - **Built-in answers.** The persona tells the model about the agent's trust and shopping plan, so "loyal agents click more" is true by construction. The world can test a method. It cannot discover customer behaviour.
 - **Purchases follow a hand-written rule** (top of `join1/measure.py`). Who "was going to shop anyway" is drawn as 15% plus half the agent's trust: 39% of messaged agents in this run. An assumption, not a benchmark.
 - **Push opt-out rate is an assumption.** The only public figure found is stated intent (12% after one push a week). Used per message it removed 37% of agents in a week. The default is now a tenth of it, flagged in `agents/fatigue.py`, until an observed rate replaces it.
+- **New-address signal:** 60% of movers seen, 2% false alarms. Hand-written, no public benchmark found.
 - **KakaoTalk opt-out rate:** no public benchmark found; set equal to email.
 - **Population:** each agent is one household seen through its householder. District, householder age band and household type are drawn together from the 2025 census of the six districts: 1,253,627 households, 41% living alone, 33% with a householder aged 60 or over (KOSIS, 인구총조사, table [DT_1JC1517](https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1JC1517), counts saved in `data/kosis_households_2025.json`; values KOSIS suppresses count as 0). The runs up to the morning of 28 Nov 2026 used uniform placeholders; each run records its version in its meta file and is always rebuilt with it.
 - **Still uniform:** price sensitivity, trust, message fatigue and life moments are not calibrated, so a 70-year-old can still be "preparing for an exam".
