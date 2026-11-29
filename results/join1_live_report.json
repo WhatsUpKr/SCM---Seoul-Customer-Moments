@@ -2,60 +2,59 @@
  "spread": {
   "m1_promo": {
    "counts": {
-    "open_and_click": 81,
-    "ignore": 85,
-    "open_only": 73,
-    "unsubscribe": 1,
-    "error": 1
+    "open_and_click": 65,
+    "ignore": 65,
+    "open_only": 62,
+    "unsubscribe": 2
    },
-   "top_share": 0.35
+   "top_share": 0.34
   },
   "m2_reminder": {
    "counts": {
-    "open_and_click": 42,
-    "unsubscribe": 92,
-    "open_only": 38,
-    "ignore": 61,
-    "error": 7
+    "open_and_click": 33,
+    "unsubscribe": 61,
+    "open_only": 35,
+    "ignore": 54,
+    "error": 8
    },
-   "top_share": 0.38
+   "top_share": 0.32
   },
   "m3_moment": {
    "counts": {
-    "open_and_click": 12,
-    "unsubscribe": 123,
-    "error": 4,
-    "ignore": 80,
-    "open_only": 21
+    "open_and_click": 10,
+    "unsubscribe": 93,
+    "ignore": 70,
+    "open_only": 22,
+    "error": 1
    },
-   "top_share": 0.51
+   "top_share": 0.47
   },
   "m4_content": {
    "counts": {
-    "open_and_click": 32,
-    "unsubscribe": 90,
-    "open_only": 80,
-    "error": 11,
-    "ignore": 25
+    "open_and_click": 31,
+    "unsubscribe": 65,
+    "open_only": 75,
+    "ignore": 24,
+    "error": 5
    },
    "top_share": 0.38
   },
   "m5_third_push": {
    "counts": {
-    "open_and_click": 31,
-    "unsubscribe": 116,
-    "error": 14,
-    "ignore": 65,
-    "open_only": 12
+    "open_and_click": 23,
+    "unsubscribe": 87,
+    "ignore": 60,
+    "open_only": 15,
+    "error": 12
    },
-   "top_share": 0.49
+   "top_share": 0.44
   }
  },
  "sensitivity": {
-  "click_high_capital": 0.25,
-  "click_low_capital": 0.07
+  "click_high_capital": 0.23,
+  "click_low_capital": 0.06
  },
- "diversity": 0.17,
+ "diversity": 0.12,
  "verdict": [
   {
    "check": "spread: no message above 80% same reaction",
@@ -95,23 +94,23 @@
   },
   "medium": {
    "agents": 72,
-   "model_exit_rate": 0.64,
-   "hybrid_exit_rate": 0.01,
+   "model_exit_rate": 0.39,
+   "hybrid_exit_rate": 0.07,
    "baseline_exit_rate": 0.04
   },
   "high": {
    "agents": 86,
-   "model_exit_rate": 0.98,
-   "hybrid_exit_rate": 0.05,
+   "model_exit_rate": 0.97,
+   "hybrid_exit_rate": 0.02,
    "baseline_exit_rate": 0.06
   },
   "all": {
    "agents": 241,
-   "model_exit_rate": 0.54,
-   "hybrid_exit_rate": 0.02,
+   "model_exit_rate": 0.46,
+   "hybrid_exit_rate": 0.03,
    "baseline_exit_rate": 0.04
   }
  },
- "unreadable_share": 0.031,
+ "unreadable_share": 0.027,
  "passed": 6
 }
