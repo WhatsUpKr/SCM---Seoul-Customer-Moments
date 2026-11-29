@@ -18,6 +18,11 @@ on:
         type: choice
         options: ["0", "0.2"]
         default: "0"
+      message_holdout:
+        description: "Share of each message withheld at random (a silent group per message)"
+        type: choice
+        options: ["0", "0.2"]
+        default: "0"
 
 permissions:
   contents: write   # commit the results
@@ -54,9 +59,11 @@ jobs:
       - name: Live run
         if: ${{ !inputs.dry_run }}
         run: |
+          set -o pipefail
           pip install --quiet anthropic
-          python join1/run.py --agents ${{ inputs.agents }} --holdout ${{ inputs.holdout }} --max-calls 1500
+          python join1/run.py --agents ${{ inputs.agents }} --holdout ${{ inputs.holdout }} --message-holdout ${{ inputs.message_holdout }} --max-calls 1500
           python join1/measure.py | tee -a "$GITHUB_STEP_SUMMARY"
+          python join1/value.py | tee -a "$GITHUB_STEP_SUMMARY"
           python viewer/build.py
       - name: Commit results
         run: |

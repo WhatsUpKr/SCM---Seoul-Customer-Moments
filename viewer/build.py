@@ -33,8 +33,8 @@ def build(tag: str = "live") -> dict:
         "reactions": [{k: r.get(k) for k in ("agent", "message", "action", "diary", "exited", "annoyance")}
                       for r in reactions],
         "outcomes": {row["agent"]: [int(row["silence"]), int(row["treated"])]
-                     for row in per_agent(agents, reactions, meta["seed"])},
-        "measure": {**measure(agents, reactions, meta["seed"]), "run": tag},
+                     for row in per_agent(agents, reactions, meta["seed"], meta.get("purchase_rule", "v1"))},
+        "measure": {**measure(agents, reactions, meta["seed"], meta.get("purchase_rule", "v1")), "run": tag},
         "rule": {"base_buy": BASE_BUY, "click_lift": CLICK_LIFT, "exit_keep": EXIT_KEEP},
         "checks": {k: report.get(k) for k in ("verdict", "passed", "sensitivity", "diversity", "exits")},
     }

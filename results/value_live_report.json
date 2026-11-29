@@ -1,0 +1,119 @@
+{
+ "run": "live",
+ "week": {
+  "rule": "v1",
+  "messaged": 241,
+  "caused": 3,
+  "destroyed": 0,
+  "margin_per_order": 12440,
+  "messages_sent": 1197,
+  "sending_cost": 7463,
+  "exits": 6,
+  "net_before_exits": 29857,
+  "weekly_net_per_customer": 123.9,
+  "by_horizon": {
+   "13": 20193,
+   "26": 10530,
+   "52": -8796
+  },
+  "breakeven_contact_value": 4976,
+  "breakeven_weeks": 40.2,
+  "verdict": "creates value only if a reachable customer is worth less than 4,976 KRW (40.2 weeks)"
+ },
+ "messages": [
+  {
+   "message": "m1_promo",
+   "channel": "push",
+   "sent": 241,
+   "cost": 133,
+   "exits": 1,
+   "true_marginal_purchases": 3,
+   "net_before_exits": 37187,
+   "note": "rule v1: the first clicked message takes all the credit"
+  },
+  {
+   "message": "m2_reminder",
+   "channel": "email",
+   "sent": 240,
+   "cost": 0,
+   "exits": 0,
+   "true_marginal_purchases": 0,
+   "net_before_exits": 0,
+   "note": "rule v1: the first clicked message takes all the credit"
+  },
+  {
+   "message": "m3_moment",
+   "channel": "kakao",
+   "sent": 240,
+   "cost": 7200,
+   "exits": 2,
+   "true_marginal_purchases": 0,
+   "net_before_exits": -7200,
+   "note": "rule v1: the first clicked message takes all the credit"
+  },
+  {
+   "message": "m4_content",
+   "channel": "email",
+   "sent": 238,
+   "cost": 0,
+   "exits": 0,
+   "true_marginal_purchases": 0,
+   "net_before_exits": 0,
+   "note": "rule v1: the first clicked message takes all the credit"
+  },
+  {
+   "message": "m5_third_push",
+   "channel": "push",
+   "sent": 238,
+   "cost": 131,
+   "exits": 3,
+   "true_marginal_purchases": 0,
+   "net_before_exits": -131,
+   "note": "rule v1: the first clicked message takes all the credit"
+  }
+ ],
+ "power": {
+  "purchase_rate": 0.432,
+  "true_lift_points": 1.24,
+  "n_per_arm_for_true_lift": 24824,
+  "this_run": {
+   "messaged": 241,
+   "silent": 59
+  },
+  "min_detectable_lift_points": 20.1,
+  "n_per_arm_by_lift": {
+   "1 pt": 38466,
+   "2 pt": 9617,
+   "5 pt": 1539,
+   "10 pt": 385
+  }
+ },
+ "sensitivity": {
+  "settings": 324,
+  "share_creating_value": 0.64,
+  "net_min": -25641,
+  "net_max": 58867,
+  "varied": "click lift 0.10-0.40, exit keep 0.5-0.9, kakao 25-35, basket 20-60k, margin 25-31.1%, horizon 13-52 weeks"
+ },
+ "parameters": {
+  "basket": 40000,
+  "gross_margin": 0.311,
+  "cost": {
+   "kakao": 30.0,
+   "push": 0.55,
+   "email": 0.0
+  },
+  "horizons": [
+   13,
+   26,
+   52
+  ],
+  "sources": {
+   "basket": "assumption; floor: Kurly free delivery from 20,000 KRW",
+   "gross_margin": "E-mart Q3 2025 IR, consolidated gross margin 31.1%",
+   "kakao": "Hackle message price list, January 2026 (brand message 25-35 KRW)",
+   "push": "LG U+ Message Hub price list (0.55 KRW, VAT incl.)",
+   "email": "Ncloud Outbound Mailer, free under 1,000 a month"
+  }
+ }
+}

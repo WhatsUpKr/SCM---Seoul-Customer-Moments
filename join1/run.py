@@ -205,6 +205,9 @@ def main():
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--holdout", type=float, default=0.0,
                    help="share of agents kept silent as a control group (0 to 0.5)")
+    p.add_argument("--message-holdout", type=float, default=0.0,
+                   help="share of each message withheld at random, agent by agent (0 to 0.5): "
+                        "a silent group per message, so each message's own value can be measured")
     p.add_argument("--max-calls", type=int, default=MAX_CALLS)
     p.add_argument("--reanalyse", action="store_true",
                    help="recompute the report of the latest live run from its saved reactions, no API call")
@@ -213,6 +216,8 @@ def main():
         return reanalyse()
     if not 0 <= args.holdout <= 0.5:
         sys.exit("Refused: --holdout must be between 0 and 0.5.")
+    if not 0 <= args.message_holdout <= 0.5:
+        sys.exit("Refused: --message-holdout must be between 0 and 0.5.")
     cap = min(args.max_calls, HARD_CEILING)
 
     agents = make_population(args.agents, args.seed, args.holdout)
@@ -230,6 +235,9 @@ def main():
 
     rng = random.Random(args.seed)
     world_rng = random.Random(args.seed + 1)  # separate stream: the world's dice
+    # Own stream, one draw per agent and message whatever happens: the per-message
+    # silent groups never move anyone's traits or the week-level control group.
+    msg_rng = random.Random(args.seed + 13)
     reactions = []
     last_refresh = 0.0
     for a in agents:
@@ -238,6 +246,7 @@ def main():
             last_refresh = time.time()
         history = []
         for m in messages:
+            withheld = msg_rng.random() < args.message_holdout
             if a.holdout:
                 reactions.append({"agent": a.id, "message": m["id"], "action": "not_sent",
                                   "diary": "", "holdout": True})
@@ -245,6 +254,10 @@ def main():
             if any(h.get("exited") for h in history):
                 reactions.append({"agent": a.id, "message": m["id"], "action": "not_sent",
                                   "diary": ""})
+                continue
+            if withheld:
+                reactions.append({"agent": a.id, "message": m["id"], "action": "not_sent",
+                                  "diary": "", "withheld": True})
                 continue
             try:
                 if args.dry_run:
@@ -275,6 +288,7 @@ def main():
     tag = "dry" if args.dry_run else "live"
     (out_dir / f"join1_{tag}_meta.json").write_text(json.dumps(
         {"agents": args.agents, "seed": args.seed, "holdout": args.holdout, "population": POPULATION,
+         "message_holdout": args.message_holdout, "purchase_rule": "v2",
          "optout_scenario": os.environ.get("SCM_OPTOUT", "conservative")}))
     (out_dir / f"join1_{tag}_reactions.json").write_text(json.dumps(reactions, indent=1, ensure_ascii=False))
     (out_dir / f"join1_{tag}_report.json").write_text(json.dumps(report, indent=1))

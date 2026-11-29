@@ -32,43 +32,71 @@ from agents.population import population_from_meta  # noqa: E402
 BASE_BUY = 0.03        # someone with no plan still shops this week
 CLICK_LIFT = 0.25      # extra chance when a message was clicked, scaled by trust
 EXIT_KEEP = 0.70       # a planner who unsubscribed in annoyance still shops 70% of the time
+MESSAGE_SLOTS = 5      # per-message dice drawn for every agent (rule v2), used or not
+
+# Two versions of the rule. Each run records its own in its meta file ("purchase_rule");
+# a run without one used v1 and is always rebuilt with it.
+#   v1: one die per agent. Any click raises the chance of the weekly shop once, so the
+#       first clicked message takes all the credit and the others are worth zero.
+#   v2: the same weekly shop, but each clicked message rolls its own die. Messages still
+#       compete for one shop (a grocer's week has one big basket), and the value of each
+#       one can be read by removing it.
 
 
-def outcomes(agent, rs, u):
-    """Return (buys_in_silence, buys_with_messages) for one agent, same dice u."""
+def outcomes(agent, rs, u, rule="v1", message_dice=None, order=None):
+    """Return (buys_in_silence, buys_with_messages, clicked) for one agent, same dice u."""
     silence = agent.would_buy_anyway or u < BASE_BUY
     clicked = any(r["action"] == "open_and_click" for r in rs)
     exited = any(r.get("exited") for r in rs)
+    lift = CLICK_LIFT * (0.5 + agent.relationship_capital)
     if agent.would_buy_anyway:
         treated = (u < EXIT_KEEP) if exited else True
+    elif rule == "v1":
+        treated = u < BASE_BUY + (lift if clicked else 0.0)
     else:
-        p = BASE_BUY + (CLICK_LIFT * (0.5 + agent.relationship_capital) if clicked else 0.0)
-        treated = u < p
+        treated = u < BASE_BUY or any(
+            r["action"] == "open_and_click" and message_dice[order.index(r["message"])] < lift
+            for r in rs)
     return silence, treated, clicked
 
 
-def per_agent(agents, reactions, seed):
+def message_order(reactions):
+    """Message ids in the order the week sent them."""
+    order = []
+    for r in reactions:
+        if r["message"] not in order:
+            order.append(r["message"])
+    return order
+
+
+def per_agent(agents, reactions, seed, rule="v1", drop=None):
     """One row per agent: what it buys in a silent week and in the messaged week.
 
     Single source for measure() and for the replay page (viewer/build.py), so
     the page can never show a purchase the report does not count.
+    drop: a message id to remove from the week (rule v2 leave-one-out; the
+    reactions to later messages are kept as played, an approximation).
     """
     dice = random.Random(seed + 2)
+    mdice = random.Random(seed + 17)   # own stream: v2 never moves the v1 dice
+    order = message_order(reactions)
     by_agent = {}
     for r in reactions:
-        by_agent.setdefault(r["agent"], []).append(r)
+        if r["message"] != drop:
+            by_agent.setdefault(r["agent"], []).append(r)
     rows = []
     for a in agents:
         u = dice.random()
-        silence, treated, clicked = outcomes(a, by_agent.get(a.id, []), u)
+        md = [mdice.random() for _ in range(MESSAGE_SLOTS)]
+        silence, treated, clicked = outcomes(a, by_agent.get(a.id, []), u, rule, md, order)
         rows.append({"agent": a.id, "holdout": a.holdout, "silence": bool(silence),
                      "treated": bool(treated), "clicked": bool(clicked)})
     return rows
 
 
-def measure(agents, reactions, seed):
+def measure(agents, reactions, seed, rule="v1"):
     treated_n = holdout_n = buy_t = buy_h = click_buy = caused = destroyed = 0
-    for row in per_agent(agents, reactions, seed):
+    for row in per_agent(agents, reactions, seed, rule):
         silence, treated, clicked = row["silence"], row["treated"], row["clicked"]
         if row["holdout"]:
             holdout_n += 1
@@ -107,7 +135,7 @@ def main():
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else \
         {"agents": len({r["agent"] for r in reactions}), "seed": 42, "holdout": 0.0}
     agents = population_from_meta(meta)
-    rep = measure(agents, reactions, meta["seed"])
+    rep = measure(agents, reactions, meta["seed"], meta.get("purchase_rule", "v1"))
     rep["run"] = tag
     (out / f"measure_{tag}_report.json").write_text(json.dumps(rep, indent=1))
     lines = [

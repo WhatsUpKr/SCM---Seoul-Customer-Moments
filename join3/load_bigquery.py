@@ -59,7 +59,7 @@ def build_rows(seed=42):
                   "new_address_signal": seen_new_address[a.id]} for a in agents]
     # Orders: what the till records on Saturday, same rule as join1/measure.py.
     # The control group lives its silent week; everyone else the week as played.
-    rows = {r["agent"]: r for r in per_agent(agents, reactions, meta["seed"])}
+    rows = {r["agent"]: r for r in per_agent(agents, reactions, meta["seed"], meta.get("purchase_rule", "v1"))}
     saturday = (WEEK_START + timedelta(days=5, hours=2)).timestamp()
     orders = [{"user_id": f"scm_{run_tag}_{a.id}", "order_time": saturday}
               for a in agents if (rows[a.id]["silence"] if a.holdout else rows[a.id]["treated"])]
@@ -71,7 +71,7 @@ def build_rows(seed=42):
                        "p_exit": r.get("p_exit"), "exited": bool(r.get("exited")),
                        "diary": r.get("diary", "")} for r in reactions]
     return {
-        "_ctx": (agents, reactions, meta["seed"]),
+        "_ctx": (agents, reactions, meta["seed"], meta.get("purchase_rule", "v1")),
         ("scm_brand", "customers"): customers,
         ("scm_brand", "events"): events,
         ("scm_brand", "orders"): orders,
