@@ -1,0 +1,234 @@
+{
+ "run": "live",
+ "households": 336,
+ "reach_value": 0,
+ "weekly_gain_per_household": 0.0,
+ "parameters": {
+  "basket": 40000,
+  "gross_margin": 0.311,
+  "discount": 0.1,
+  "cost": {
+   "kakao": 30.0,
+   "push": 0.55,
+   "email": 0.0,
+   "lms": 39.0
+  },
+  "reach_weeks": 26
+ },
+ "tests": {
+  "discount": [
+   {
+    "arm": "discount",
+    "households": 173,
+    "value_per_household": -1473,
+    "ci95": [
+     -1792,
+     -1168
+    ],
+    "click_rate": 0.434,
+    "unsub_rate": 0.012,
+    "messages_sent": 2.69
+   },
+   {
+    "arm": "content",
+    "households": 163,
+    "value_per_household": 1,
+    "ci95": [
+     -84,
+     102
+    ],
+    "click_rate": 0.27,
+    "unsub_rate": 0.018,
+    "messages_sent": 2.6
+   }
+  ],
+  "tone": [
+   {
+    "arm": "formal",
+    "households": 183,
+    "value_per_household": -823,
+    "ci95": [
+     -1131,
+     -541
+    ],
+    "click_rate": 0.377,
+    "unsub_rate": 0.016,
+    "messages_sent": 2.54
+   },
+   {
+    "arm": "friendly",
+    "households": 153,
+    "value_per_household": -681,
+    "ci95": [
+     -929,
+     -437
+    ],
+    "click_rate": 0.327,
+    "unsub_rate": 0.013,
+    "messages_sent": 2.78
+   }
+  ],
+  "channel": [
+   {
+    "arm": "kakao",
+    "households": 167,
+    "value_per_household": -591,
+    "ci95": [
+     -845,
+     -340
+    ],
+    "click_rate": 0.347,
+    "unsub_rate": 0.024,
+    "messages_sent": 2.7
+   },
+   {
+    "arm": "lms",
+    "households": 169,
+    "value_per_household": -923,
+    "ci95": [
+     -1199,
+     -653
+    ],
+    "click_rate": 0.361,
+    "unsub_rate": 0.006,
+    "messages_sent": 2.6
+   }
+  ],
+  "preference": [
+   {
+    "arm": "offered",
+    "households": 174,
+    "value_per_household": -626,
+    "ci95": [
+     -888,
+     -368
+    ],
+    "click_rate": 0.333,
+    "unsub_rate": 0.006,
+    "messages_sent": 2.32
+   },
+   {
+    "arm": "not offered",
+    "households": 162,
+    "value_per_household": -900,
+    "ci95": [
+     -1184,
+     -607
+    ],
+    "click_rate": 0.377,
+    "unsub_rate": 0.025,
+    "messages_sent": 3.0
+   }
+  ],
+  "count": [
+   {
+    "arm": "2",
+    "households": 82,
+    "value_per_household": -606,
+    "ci95": [
+     -975,
+     -221
+    ],
+    "click_rate": 0.305,
+    "unsub_rate": 0.0,
+    "messages_sent": 1.46
+   },
+   {
+    "arm": "3",
+    "households": 60,
+    "value_per_household": -957,
+    "ci95": [
+     -1426,
+     -518
+    ],
+    "click_rate": 0.4,
+    "unsub_rate": 0.0,
+    "messages_sent": 2.23
+   },
+   {
+    "arm": "4",
+    "households": 110,
+    "value_per_household": -675,
+    "ci95": [
+     -1001,
+     -331
+    ],
+    "click_rate": 0.382,
+    "unsub_rate": 0.036,
+    "messages_sent": 3.0
+   },
+   {
+    "arm": "5",
+    "households": 84,
+    "value_per_household": -875,
+    "ci95": [
+     -1239,
+     -541
+    ],
+    "click_rate": 0.333,
+    "unsub_rate": 0.012,
+    "messages_sent": 3.64
+   }
+  ]
+ },
+ "chose_less_share": 0.54,
+ "last_message_by_count": [
+  {
+   "messages_in_week": 2,
+   "households": 38,
+   "last_message_value": 67.3,
+   "ci95": [
+    0,
+    203
+   ]
+  },
+  {
+   "messages_in_week": 3,
+   "households": 14,
+   "last_message_value": -0.5,
+   "ci95": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "messages_in_week": 4,
+   "households": 36,
+   "last_message_value": -0.5,
+   "ci95": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "messages_in_week": 5,
+   "households": 22,
+   "last_message_value": -115.6,
+   "ci95": [
+    -346,
+    -1
+   ]
+  }
+ ],
+ "who_gets_the_last_message": {
+  "eligible": 247,
+  "received": 110,
+  "true_uplift_by_segment": {
+   "clicked before": 0.3,
+   "opened before": -0.5,
+   "ignored before": -0.5
+  },
+  "brand_estimate_by_segment": {
+   "clicked before": -259.0,
+   "opened before": -1687.8,
+   "ignored before": 520.8
+  },
+  "value_per_1000_eligible": {
+   "send to everyone": -129,
+   "send to past clickers": 141,
+   "send where the brand's test says it pays": -160,
+   "send to no one": 0,
+   "perfect targeting (truth, not available to a brand)": 23360
+  }
+ }
+}

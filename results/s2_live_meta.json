@@ -1,0 +1,1 @@
+{"agents": 400, "seed": 42, "holdout": 0.15, "population": "kosis-2025", "purchase_rule": "v2", "persona": "cue", "optout_scenario": "conservative"}
