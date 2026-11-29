@@ -244,3 +244,8 @@ footer a { color:inherit; text-underline-offset:2px }
 #value-panel h2.sub { margin-top:16px; padding-top:14px; border-top:1px solid var(--line) }
 #value-panel td.neg { color:var(--s-exit); font-weight:600 }
 #value-panel .tbl td:first-child, #value-panel .tbl th:first-child { display:none }
+#season2 h3 { font-size:.95rem; margin:14px 0 2px }
+#season2 td.neg { color:var(--s-exit); font-weight:600 }
+#season2 .tbl.s2 td:first-child, #season2 .tbl.s2 th:first-child { text-align:left }
+#season2 .tbl.s2 td:nth-child(2), #season2 .tbl.s2 th:nth-child(2) { text-align:right }
+#season2 .tbl.two td:nth-child(2) { text-align:right }

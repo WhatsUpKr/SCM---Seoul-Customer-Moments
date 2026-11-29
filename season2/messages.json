@@ -1,0 +1,103 @@
+[
+ {
+  "id": "offer_discount_formal_kakao",
+  "slot": "offer",
+  "kind": "discount",
+  "tone": "formal",
+  "channel": "kakao",
+  "text": "(광고)[하늘마켓] 고객님, 이번 주 장보기 10% 할인 쿠폰을 드립니다. 일요일까지 사용하실 수 있습니다.",
+  "en": "Dear customer, here is a 10% coupon for this week's groceries. Valid until Sunday."
+ },
+ {
+  "id": "offer_discount_formal_lms",
+  "slot": "offer",
+  "kind": "discount",
+  "tone": "formal",
+  "channel": "lms",
+  "text": "(광고)[하늘마켓] 고객님, 이번 주 장보기 10% 할인 쿠폰을 드립니다. 일요일까지 사용하실 수 있습니다. 무료수신거부 080-123-4567",
+  "en": "Dear customer, here is a 10% coupon for this week's groceries. Valid until Sunday."
+ },
+ {
+  "id": "offer_discount_friendly_kakao",
+  "slot": "offer",
+  "kind": "discount",
+  "tone": "friendly",
+  "channel": "kakao",
+  "text": "(광고)[하늘마켓] 이번 주 장보기 10% 할인 쿠폰 왔어요! 일요일까지 쓸 수 있어요 🛒",
+  "en": "Your 10% coupon for this week's groceries is here! Use it by Sunday."
+ },
+ {
+  "id": "offer_discount_friendly_lms",
+  "slot": "offer",
+  "kind": "discount",
+  "tone": "friendly",
+  "channel": "lms",
+  "text": "(광고)[하늘마켓] 이번 주 장보기 10% 할인 쿠폰 왔어요! 일요일까지 쓸 수 있어요 🛒 무료수신거부 080-123-4567",
+  "en": "Your 10% coupon for this week's groceries is here! Use it by Sunday."
+ },
+ {
+  "id": "offer_content_formal_kakao",
+  "slot": "offer",
+  "kind": "content",
+  "tone": "formal",
+  "channel": "kakao",
+  "text": "(광고)[하늘마켓] 고객님, 이번 주 제철 채소로 15분 만에 만드는 저녁 레시피 3가지를 준비했습니다.",
+  "en": "Dear customer, we have prepared three 15-minute dinner recipes with this week's seasonal vegetables."
+ },
+ {
+  "id": "offer_content_formal_lms",
+  "slot": "offer",
+  "kind": "content",
+  "tone": "formal",
+  "channel": "lms",
+  "text": "(광고)[하늘마켓] 고객님, 이번 주 제철 채소로 15분 만에 만드는 저녁 레시피 3가지를 준비했습니다. 무료수신거부 080-123-4567",
+  "en": "Dear customer, we have prepared three 15-minute dinner recipes with this week's seasonal vegetables."
+ },
+ {
+  "id": "offer_content_friendly_kakao",
+  "slot": "offer",
+  "kind": "content",
+  "tone": "friendly",
+  "channel": "kakao",
+  "text": "(광고)[하늘마켓] 이번 주 제철 채소로 15분 저녁 레시피 3개 골라 왔어요!",
+  "en": "We picked three 15-minute dinners with this week's seasonal vegetables!"
+ },
+ {
+  "id": "offer_content_friendly_lms",
+  "slot": "offer",
+  "kind": "content",
+  "tone": "friendly",
+  "channel": "lms",
+  "text": "(광고)[하늘마켓] 이번 주 제철 채소로 15분 저녁 레시피 3개 골라 왔어요! 무료수신거부 080-123-4567",
+  "en": "We picked three 15-minute dinners with this week's seasonal vegetables!"
+ },
+ {
+  "id": "pref_center",
+  "slot": "pref",
+  "channel": "email",
+  "text": "[하늘마켓] 저희 메시지가 너무 많으신가요? 받고 싶은 횟수를 직접 골라 주세요: 매주 한 번 요약만 받기 / 지금처럼 받기",
+  "en": "Too many messages from us? Choose how often you hear from us: one weekly summary only, or as now.",
+  "extra_action": "choose_less"
+ },
+ {
+  "id": "nudge_1",
+  "slot": "nudge",
+  "channel": "push",
+  "text": "(광고)[하늘마켓] 장바구니에 담아두신 상품이 아직 기다리고 있어요.",
+  "en": "The items in your cart are still waiting for you."
+ },
+ {
+  "id": "nudge_2",
+  "slot": "nudge",
+  "channel": "push",
+  "text": "(광고)[하늘마켓] 오늘 저녁 메뉴 고민되시죠? 지금 주문하면 내일 아침 도착해요.",
+  "en": "Wondering what to cook tonight? Order now, delivered tomorrow morning."
+ },
+ {
+  "id": "nudge_3",
+  "slot": "nudge",
+  "channel": "push",
+  "text": "(광고)[하늘마켓] 아직 안 보셨나요? 이번 주 혜택 마감 2시간 전!",
+  "en": "Haven't looked yet? This week's offer ends in 2 hours!"
+ }
+]

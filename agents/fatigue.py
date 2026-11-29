@@ -13,6 +13,7 @@ Sources (stated, not observed on this population):
   The default is therefore a tenth of it. ASSUMPTION, flagged: no observed
   per-send push opt-out benchmark was found. Replace it with a real figure.
 - KakaoTalk: no public benchmark found. Assumption: same as email, flagged.
+- LMS text message (Season 2): no public benchmark found. Assumption: same as email, flagged.
 
 Two scenarios, so the effect of the assumption stays visible:
   SCM_OPTOUT=conservative (default) or SCM_OPTOUT=stated
@@ -21,8 +22,8 @@ Two scenarios, so the effect of the assumption stays visible:
 import os
 
 SCENARIOS = {
-    "conservative": {"email": 0.002, "push": 0.012, "kakao": 0.002},
-    "stated": {"email": 0.002, "push": 0.12, "kakao": 0.002},
+    "conservative": {"email": 0.002, "push": 0.012, "kakao": 0.002, "lms": 0.002},
+    "stated": {"email": 0.002, "push": 0.12, "kakao": 0.002, "lms": 0.002},
 }
 SCENARIO = os.environ.get("SCM_OPTOUT", "conservative")
 BASE_RATE = SCENARIOS[SCENARIO]

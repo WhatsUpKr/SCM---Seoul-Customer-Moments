@@ -1,0 +1,64 @@
+name: Season 2 - what to send, to whom, how often
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (no API call, no cost)"
+        type: boolean
+        default: true
+      agents:
+        description: "Households (400 = about 950 calls)"
+        type: choice
+        options: ["30", "400"]
+        default: "30"
+
+permissions:
+  contents: write   # commit the results
+  id-token: write   # request GitHub's OIDC token for Workload Identity Federation
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # Only the main branch matches the Anthropic federation rule.
+    if: github.ref == 'refs/heads/main'
+    env:
+      # Identifiers only, not secrets: they are useless without a token
+      # that GitHub signs for this exact repository and branch.
+      ANTHROPIC_FEDERATION_RULE_ID: fdrl_013hfvsL8VjoUeXgKajJ7AxY
+      ANTHROPIC_ORGANIZATION_ID: 5b9711b8-c1f4-4782-be06-7053cbe39056
+      ANTHROPIC_SERVICE_ACCOUNT_ID: svac_018ocqRUvU8M7yh6jMtWvvHx
+      ANTHROPIC_WORKSPACE_ID: wrkspc_01WH9RekNabRf4CZdnVmBUMq
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dry run
+        if: ${{ inputs.dry_run }}
+        run: python season2/run.py --dry-run --agents ${{ inputs.agents }}
+      - name: Fetch GitHub OIDC token
+        if: ${{ !inputs.dry_run }}
+        run: |
+          curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+            | jq -r .value > /tmp/gha-jwt
+          echo "ANTHROPIC_IDENTITY_TOKEN_FILE=/tmp/gha-jwt" >> "$GITHUB_ENV"
+      - name: Live run
+        if: ${{ !inputs.dry_run }}
+        run: |
+          set -o pipefail
+          pip install --quiet anthropic numpy
+          python season2/run.py --agents ${{ inputs.agents }} --holdout 0.15 --max-calls 1500 | tee -a "$GITHUB_STEP_SUMMARY"
+          python season2/analyse.py | tee -a "$GITHUB_STEP_SUMMARY"
+          python viewer/build.py
+      - name: Commit results
+        run: |
+          git config user.name "scm-bot"
+          git config user.email "scm-bot@users.noreply.github.com"
+          git add results/ docs/data.json
+          git diff --cached --quiet || git commit -m "Season 2 results"
+          # main may have moved during the run (code pushed meanwhile): replay the results on top
+          git pull --rebase origin main
+          git push

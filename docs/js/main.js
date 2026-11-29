@@ -7,6 +7,7 @@ import { $, resetCache, buildWeek, tick, renderScene, renderCard, sizeGrid, draw
 import { initLab, renderLab } from "./lab.js";
 import { initLive, renderLive } from "./live.js";
 import { initValue, renderValue } from "./value.js";
+import { initSeason2, renderSeason2 } from "./season2.js";
 
 const SPEEDS = [1, 2, 4], DAY_MS = 10000;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -51,7 +52,7 @@ function frame(now) {
 function applyLang(l) {
   setLang(l); document.documentElement.lang = getLang();
   try { localStorage.setItem("scm-lang", getLang()); } catch { /* storage can be unavailable: the choice then lasts for this visit */ }
-  applyStatic(document); renderStatic(world); buildWeek(world); city.paintStatic(); renderQuestion(world, actions); renderLab(); renderValue(); renderLive(); sizeGrid(world, view); refresh();
+  applyStatic(document); renderStatic(world); buildWeek(world); city.paintStatic(); renderQuestion(world, actions); renderLab(); renderValue(); renderSeason2(); renderLive(); sizeGrid(world, view); refresh();
 }
 
 function wire() {
@@ -109,7 +110,7 @@ function start(data, saved) {
   document.documentElement.lang = getLang();
   if (Number.isInteger(saved.scene)) Object.assign(view, { scene: clamp(saved.scene, 0, world.scenes.length - 1), t: clamp(+saved.t || 0, 0, .999), lens: saved.lens || "dash", mode: saved.mode || "msg" });
   city.layout(world); sv = sceneOf(world, view);
-  applyStatic(document); renderStatic(world); buildWeek(world); wire(); sizeGrid(world, view); renderQuestion(world, actions); initLab(world, actions); initValue(world); refresh();
+  applyStatic(document); renderStatic(world); buildWeek(world); wire(); sizeGrid(world, view); renderQuestion(world, actions); initLab(world, actions); initValue(world); initSeason2(world); refresh();
   initLive(world, actions);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { city.paintStatic(); dirty = true; });
   const hot = window.claude && window.claude.hot;       // keep a viewer's place when the artifact is republished

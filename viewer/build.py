@@ -29,6 +29,8 @@ def build(tag: str = "live") -> dict:
     value_path, scale_path = out / f"value_{tag}_report.json", out / f"scale_{tag}_report.json"
     value = json.loads(value_path.read_text()) if value_path.exists() else None
     scale = json.loads(scale_path.read_text()) if scale_path.exists() else None
+    s2_path = out / f"s2_{tag}_report.json"
+    season2 = json.loads(s2_path.read_text()) if s2_path.exists() else None
     return {
         "run": {"tag": tag, **meta},
         "agents": [asdict(a) for a in agents],
@@ -43,6 +45,7 @@ def build(tag: str = "live") -> dict:
         # join1/value.py and join1/scale.py: value against silence, and the base a test needs
         "value": value and {k: value[k] for k in ("week", "messages", "sensitivity", "parameters")},
         "scale": scale and {k: scale[k] for k in ("share_silent", "rows")},
+        "season2": season2,   # season2/analyse.py: five message tests on their own run
     }
 
 
