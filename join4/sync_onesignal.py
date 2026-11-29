@@ -72,6 +72,9 @@ def payload_for(row: dict) -> dict:
 def rows_from_warehouse() -> list[dict]:
     from google.cloud import bigquery
     client = bigquery.Client(project=PROJECT, location=LOCATION)
+    table = client.get_table(f"{PROJECT}.scm_brand.customers")
+    if "new_address_signal" not in {f.name for f in table.schema}:
+        sys.exit("scm_brand.customers has no new_address_signal column: run Join 3 first, then Join 4.")
     return [dict(r.items()) for r in client.query(MODEL_SQL).result()]
 
 
