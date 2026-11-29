@@ -48,7 +48,7 @@ Value per household against the same week in silence, KRW (purchases averaged ov
 
 **3. Asked, half the customers want less.** 54% of households offered the choice picked one weekly summary. Those weeks sent fewer messages (2.3 against 3.0), lost fewer contacts (1% against 2%) and did better (−648 against −994), though the ranges overlap.
 
-**4. Who should get the last message?** Value per 1,000 reachable households: everyone −69,147 KRW; past clickers only (common practice) −34,368; no one 0; perfect targeting +23,360. The last message loses value in every segment the brand can see, so the best policy a brand can run is not to send it. Its own test, on groups of 7 to 40, points at the wrong segment: it says the message pays among households who ignored the earlier ones.
+**4. Who should get the last message?** Value per 1,000 reachable households: everyone −69,147 KRW; past clickers only (common practice) −34,368; no one 0; perfect targeting +23,360. The last message loses value in every segment the brand can see, so the best policy a brand can run is not to send it. Its own test, on groups of 26 to 54, points at the wrong segment: it says the message pays among households who ignored the earlier ones.
 
 **5. Tone and channel: no clear winner.** The friendly tone and the Kakao brand message do a little better, but the ranges overlap. Kakao's edge is partly its lower cost (30 KRW against 39 for LMS).
 
