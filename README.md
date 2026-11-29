@@ -17,13 +17,54 @@ A toy Seoul where every resident is an AI agent with hidden traits. A fictional 
 - **Run your own silence test.** Draw a random silent group, replay the week with it, then repeat the draw 300 times and see how the answers spread around the truth, next to what click attribution says.
 - **Send your own message** (Claude artifact version only). Residents react live, one request per resident on the viewer's own Claude account.
 
-## What it is for
+## The question
 
-In real CRM you never see what would have happened without the message. Here you do: each agent carries a hidden flag, "was going to shop anyway", drawn at random and locked before any message is sent.
+**When is a message worth its cost, and when does it destroy value compared with saying nothing?**
 
-So this world is a test bench for **measurement methods**. The truth is known. The question is which method finds it.
+In real CRM you never see what would have happened without the message. Here you do: each agent carries a hidden flag, "was going to shop anyway", drawn at random and locked before any message is sent. So the world can grade the two things a brand has to get right: the value of a message against silence, and whether its own test could ever see that value.
 
-## What the run of 28 Nov 2026 (afternoon) shows
+**What SCM answers, and what it does not.** It gives the method: the value equation, the break-even, and the size of silent group needed to see an effect. It does not give a market answer: purchases follow a hand-written rule, and the sign of the result flips inside plausible assumptions (see the sensitivity line below).
+
+## The answer of the run of 29 Nov 2026
+
+300 households (KOSIS 2025 census), 59 kept silent all week, and each message withheld at random from another 20% of the rest (a silent group per message). Purchase rule v2: one weekly shop, each clicked message rolls its own die. Script: `join1/value.py`; report: `results/value_live_report.json`.
+
+**The value equation**, per week, against the same week in silence:
+
+net = (purchases caused − purchases destroyed) × margin per order − sending cost − unsubscribes × value of a reachable customer
+
+| Term | Value | Source |
+|---|---|---|
+| Margin per order | 12,440 KRW | basket 40,000 KRW (assumption) × 31.1% gross margin (E-mart, Q3 2025 IR) |
+| Sending cost | Kakao brand message 30 KRW, app push 0.55 KRW, email ~0 | Hackle price list (Jan 2026, 25–35 KRW), LG U+ Message Hub, Ncloud Outbound Mailer |
+| Reachable customer | what the messages add per customer and per week, over 13 to 52 weeks | the run's own figure (assumption on the horizon) |
+
+**1. The week destroyed value.** 2 purchases caused, 3 destroyed by unsubscribes, 8 customers lost; with 6,095 KRW of sending cost the net is −18,535 KRW before even counting the lost contacts. Click attribution credits the same week with 72 purchases.
+
+**2. Message by message, the truth and what the brand would conclude:**
+
+| Message | Channel | Sent | Cost (KRW) | Unsubscribes | Truth: extra purchases | Brand's test (95% range) |
+|---|---|---|---|---|---|---|
+| m1 promo | push | 194 | 107 | 0 | +1 | +12.8 (−17.0 to +42.7) |
+| m2 reminder | email | 191 | 0 | 0 | 0 | −15.7 (−45.3 to +13.9) |
+| m3 moving house | kakao | 196 | 5,880 | 2 | −1 | **−39.2 (−70.5 to −8.0)** |
+| m4 content | email | 200 | 0 | 1 | +1 | −10.3 (−44.4 to +23.8) |
+| m5 third push | push | 197 | 108 | 5 | −2 | +6.1 (−26.3 to +38.5) |
+
+- The third push is the costliest message: free to send, but 5 of the 8 unsubscribes and −2 purchases.
+- The brand's test on m3 looks significant (the range excludes zero) and is wrong: the 45 customers it was withheld from happened to hold 53% planned shoppers, against 36% among those who got it. Five tests on groups of about 45: one false alarm is what chance predicts.
+
+**3. No silent group of this size can see any of it.** Purchase rate 42%. The smallest lift this run can detect is 20 points; real effects here are under 1 point. Customers needed in each group:
+
+| Lift to detect | 1 pt | 2 pt | 5 pt | 10 pt |
+|---|---|---|---|---|
+| Customers per group | 38,066 | 9,517 | 1,523 | 381 |
+
+**4. The sign depends on the assumptions.** Across 324 plausible settings (click lift 0.10–0.40, share of annoyed planners who still shop 0.5–0.9, Kakao 25–35 KRW, basket 20,000–60,000 KRW, margin 25–31.1%, horizon 13–52 weeks), the week creates value in 28% of them. The previous run (28 Nov, rule v1) found the week positive only while a reachable customer was worth less than about 40 weeks of what the messages add.
+
+**What a CRM lead can take from it:** send only where the expected net value is positive once unsubscribes are priced in; treat the third push of a week as a cost, not a free extra; and size the silent group before the test, from the lift you need to see, or the test will produce noise that looks like proof.
+
+## Earlier findings (run of 28 Nov 2026, afternoon, rule v1)
 
 First run on the KOSIS-calibrated population. 300 households, 5 messages in one week, 59 of them drawn at random and kept silent. Three questions a CRM lead asks, what the run answers, and what it cannot.
 
@@ -112,6 +153,7 @@ Earlier runs, on the uniform placeholder population: 28 Nov 2026 morning: click 
 - **Built-in answers.** The persona tells the model about the agent's trust and shopping plan, so "loyal agents click more" is true by construction. The world can test a method. It cannot discover customer behaviour.
 - **Purchases follow a hand-written rule** (top of `join1/measure.py`). Who "was going to shop anyway" is drawn as 15% plus half the agent's trust: 39% of messaged agents in this run. An assumption, not a benchmark.
 - **Push opt-out rate is an assumption.** The only public figure found is stated intent (12% after one push a week). Used per message it removed 37% of agents in a week. The default is now a tenth of it, flagged in `agents/fatigue.py`, until an observed rate replaces it.
+- **Value module:** the value of a lost contact is the run's own weekly net per customer times a horizon (13 to 52 weeks), not an observed lifetime value. A message's own value is read by removing it from the week; the reactions to later messages are kept as played, an approximation. Email is costed at about 0 KRW. Runs up to 28 Nov used purchase rule v1 (the first clicked message took all the credit); each run records its rule and is rebuilt with it.
 - **New-address signal:** 60% of movers seen, 2% false alarms. Hand-written, no public benchmark found.
 - **KakaoTalk opt-out rate:** no public benchmark found; set equal to email.
 - **Population:** each agent is one household seen through its householder. District, householder age band and household type are drawn together from the 2025 census of the six districts: 1,253,627 households, 41% living alone, 33% with a householder aged 60 or over (KOSIS, 인구총조사, table [DT_1JC1517](https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1JC1517), counts saved in `data/kosis_households_2025.json`; values KOSIS suppresses count as 0). The runs up to the morning of 28 Nov 2026 used uniform placeholders; each run records its version in its meta file and is always rebuilt with it.
