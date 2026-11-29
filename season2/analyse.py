@@ -185,8 +185,15 @@ def marginal_by_count(R):
 
 def main():
     tag, agents, weeks, reactions, messages, meta = load()
-    R0 = rows(agents, weeks, reactions, messages, 0.0)
-    weekly_gain = max(float(np.mean([r["value"] for r in R0])), 0.0)
+    # A lost contact is worth what messages add to a reachable customer. If this run's week
+    # loses money on average, its own figure would price a contact at zero, so the Season 1
+    # week (plain promo and content, no coupon test) is the reference when it exists.
+    s1 = ROOT / "results" / f"value_{tag}_report.json"
+    if s1.exists():
+        weekly_gain = max(json.loads(s1.read_text())["week"]["weekly_net_per_customer"], 0.0)
+    else:
+        R0 = rows(agents, weeks, reactions, messages, 0.0)
+        weekly_gain = max(float(np.mean([r["value"] for r in R0])), 0.0)
     reach = weekly_gain * REACH_WEEKS
     R = rows(agents, weeks, reactions, messages, reach)
     bought = realized_purchases(agents, weeks, reactions, meta["seed"])
@@ -206,7 +213,7 @@ def main():
     }
     (ROOT / "results" / f"s2_{tag}_report.json").write_text(json.dumps(report, indent=1))
     L = [f"## Season 2 ({tag} run): value per household against silence, KRW", "",
-         f"A lost contact is priced at {report['reach_value']:,} KRW ({REACH_WEEKS} weeks of the run's average weekly gain, "
+         f"A lost contact is priced at {report['reach_value']:,} KRW ({REACH_WEEKS} weeks of the weekly gain per customer, "
          f"{report['weekly_gain_per_household']} KRW).", ""]
     names = {"discount": "Test 2: 10% coupon or useful content", "tone": "Test 3: tone", "channel": "Test 3: channel",
              "preference": "Test 5: let customers choose less", "count": "Test 4: messages in the week"}

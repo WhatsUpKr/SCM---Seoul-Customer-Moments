@@ -1,8 +1,8 @@
 {
  "run": "live",
  "households": 336,
- "reach_value": 0,
- "weekly_gain_per_household": 0.0,
+ "reach_value": 3796,
+ "weekly_gain_per_household": 146.0,
  "parameters": {
   "basket": 40000,
   "gross_margin": 0.311,
@@ -20,10 +20,10 @@
    {
     "arm": "discount",
     "households": 173,
-    "value_per_household": -1473,
+    "value_per_household": -1517,
     "ci95": [
-     -1792,
-     -1168
+     -1855,
+     -1197
     ],
     "click_rate": 0.434,
     "unsub_rate": 0.012,
@@ -32,10 +32,10 @@
    {
     "arm": "content",
     "households": 163,
-    "value_per_household": 1,
+    "value_per_household": -69,
     "ci95": [
-     -84,
-     102
+     -210,
+     63
     ],
     "click_rate": 0.27,
     "unsub_rate": 0.018,
@@ -46,10 +46,10 @@
    {
     "arm": "formal",
     "households": 183,
-    "value_per_household": -823,
+    "value_per_household": -885,
     "ci95": [
-     -1131,
-     -541
+     -1217,
+     -586
     ],
     "click_rate": 0.377,
     "unsub_rate": 0.016,
@@ -58,10 +58,10 @@
    {
     "arm": "friendly",
     "households": 153,
-    "value_per_household": -681,
+    "value_per_household": -731,
     "ci95": [
-     -929,
-     -437
+     -993,
+     -483
     ],
     "click_rate": 0.327,
     "unsub_rate": 0.013,
@@ -72,10 +72,10 @@
    {
     "arm": "kakao",
     "households": 167,
-    "value_per_household": -591,
+    "value_per_household": -682,
     "ci95": [
-     -845,
-     -340
+     -965,
+     -411
     ],
     "click_rate": 0.347,
     "unsub_rate": 0.024,
@@ -84,10 +84,10 @@
    {
     "arm": "lms",
     "households": 169,
-    "value_per_household": -923,
+    "value_per_household": -946,
     "ci95": [
-     -1199,
-     -653
+     -1218,
+     -676
     ],
     "click_rate": 0.361,
     "unsub_rate": 0.006,
@@ -98,10 +98,10 @@
    {
     "arm": "offered",
     "households": 174,
-    "value_per_household": -626,
+    "value_per_household": -648,
     "ci95": [
-     -888,
-     -368
+     -921,
+     -385
     ],
     "click_rate": 0.333,
     "unsub_rate": 0.006,
@@ -110,10 +110,10 @@
    {
     "arm": "not offered",
     "households": 162,
-    "value_per_household": -900,
+    "value_per_household": -994,
     "ci95": [
-     -1184,
-     -607
+     -1316,
+     -678
     ],
     "click_rate": 0.377,
     "unsub_rate": 0.025,
@@ -148,10 +148,10 @@
    {
     "arm": "4",
     "households": 110,
-    "value_per_household": -675,
+    "value_per_household": -813,
     "ci95": [
-     -1001,
-     -331
+     -1166,
+     -434
     ],
     "click_rate": 0.382,
     "unsub_rate": 0.036,
@@ -160,10 +160,10 @@
    {
     "arm": "5",
     "households": 84,
-    "value_per_household": -875,
+    "value_per_household": -920,
     "ci95": [
-     -1239,
-     -541
+     -1336,
+     -559
     ],
     "click_rate": 0.333,
     "unsub_rate": 0.012,
@@ -194,18 +194,18 @@
   {
    "messages_in_week": 4,
    "households": 36,
-   "last_message_value": -0.5,
+   "last_message_value": -106.0,
    "ci95": [
-    -1,
+    -317,
     -1
    ]
   },
   {
    "messages_in_week": 5,
    "households": 22,
-   "last_message_value": -115.6,
+   "last_message_value": -288.2,
    "ci95": [
-    -346,
+    -863,
     -1
    ]
   }
@@ -214,18 +214,18 @@
   "eligible": 247,
   "received": 110,
   "true_uplift_by_segment": {
-   "clicked before": 0.3,
-   "opened before": -0.5,
+   "clicked before": -82.2,
+   "opened before": -146.5,
    "ignored before": -0.5
   },
   "brand_estimate_by_segment": {
-   "clicked before": -259.0,
-   "opened before": -1687.8,
+   "clicked before": -341.5,
+   "opened before": -1833.8,
    "ignored before": 520.8
   },
   "value_per_1000_eligible": {
-   "send to everyone": -129,
-   "send to past clickers": 141,
+   "send to everyone": -69147,
+   "send to past clickers": -34368,
    "send where the brand's test says it pays": -160,
    "send to no one": 0,
    "perfect targeting (truth, not available to a brand)": 23360

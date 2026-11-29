@@ -19,13 +19,42 @@ A toy Seoul where every resident is an AI agent with hidden traits. A fictional 
 
 ## The question
 
-**When is a message worth its cost, and when does it destroy value compared with saying nothing?**
+**When is a message worth its cost, and when does it destroy value compared with saying nothing?** Season 2 asks it of five real decisions: coupon or not, tone, channel, how many messages, and who gets the last one.
 
 In real CRM you never see what would have happened without the message. Here you do: each agent carries a hidden flag, "was going to shop anyway", drawn at random and locked before any message is sent. So the world can grade the two things a brand has to get right: the value of a message against silence, and whether its own test could ever see that value.
 
 **What SCM answers, and what it does not.** It gives the method: the value equation, the break-even, and the size of silent group needed to see an effect. It does not give a market answer: purchases follow a hand-written rule, and the sign of the result flips inside plausible assumptions (see the sensitivity line below).
 
-## The answer of the run of 29 Nov 2026
+## Season 2 (29 Nov 2026): what to send, to whom, how often
+
+One run, five tests. 400 households (KOSIS 2025 census), 64 kept silent all week; every other household got its own week, drawn at random: a 10% coupon or recipes with no discount, a formal (합쇼체) or friendly (해요체) tone, a Kakao brand message or an LMS text (both with the "(광고)" label the law requires), 2 to 5 messages, a message letting them choose to hear less, and the last message of the week withheld from a random half. The persona no longer tells the model whether the household planned to shop, only how full its fridge is. Scripts: `season2/run.py`, `season2/analyse.py`; report: `results/s2_live_report.json`.
+
+Value per household against the same week in silence, KRW (purchases averaged over the dice; a lost contact priced at 26 weeks of Season 1's gain, 3,796 KRW; 95% bootstrap ranges over households):
+
+| Test | Arm | Value | 95% range | Click rate |
+|---|---|---|---|---|
+| Coupon or not | **10% coupon** | **−1,517** | −1,855 to −1,197 | **43%** |
+| | Recipes, no discount | −69 | −210 to +63 | 27% |
+| Tone | Formal (합쇼체) | −885 | −1,217 to −586 | 38% |
+| | Friendly (해요체) | −731 | −993 to −483 | 33% |
+| Channel | Kakao brand message | −682 | −965 to −411 | 35% |
+| | LMS text | −946 | −1,218 to −676 | 36% |
+| Choice to hear less | Offered | −648 | −921 to −385 | 33% |
+| | Not offered | −994 | −1,316 to −678 | 38% |
+
+**1. The coupon wins the dashboard and loses the money.** It gets the most clicks of any arm (43% against 27%), and it is the only clear loser: 10% of the basket goes to households who would have shopped anyway. Recipes with no discount cost almost nothing against silence.
+
+**2. Each extra message is worth less, then worth less than nothing.** Exact value of the last message of the week (it was withheld from a random half, and nothing came after it): 2nd message +67 KRW per household, 3rd about 0, 4th −106, 5th −288. In this world, the cap is two messages a week.
+
+**3. Asked, half the customers want less.** 54% of households offered the choice picked one weekly summary. Those weeks sent fewer messages (2.3 against 3.0), lost fewer contacts (1% against 2%) and did better (−648 against −994), though the ranges overlap.
+
+**4. Who should get the last message?** Value per 1,000 reachable households: everyone −69,147 KRW; past clickers only (common practice) −34,368; no one 0; perfect targeting +23,360. The last message loses value in every segment the brand can see, so the best policy a brand can run is not to send it. Its own test, on groups of 7 to 40, points at the wrong segment: it says the message pays among households who ignored the earlier ones.
+
+**5. Tone and channel: no clear winner.** The friendly tone and the Kakao brand message do a little better, but the ranges overlap. Kakao's edge is partly its lower cost (30 KRW against 39 for LMS).
+
+**Limits.** Purchases still follow the hand-written rule, the fridge cue still nudges the model, and 25 of 890 answers (2.8%) were unreadable. The arms differ by the agents' own reactions, which is what Season 2 adds.
+
+## Season 1, the value of the week (run of 29 Nov 2026)
 
 300 households (KOSIS 2025 census), 59 kept silent all week, and each message withheld at random from another 20% of the rest (a silent group per message). Purchase rule v2: one weekly shop, each clicked message rolls its own die. Scripts: `join1/value.py` and `join1/scale.py`; reports in `results/`.
 
