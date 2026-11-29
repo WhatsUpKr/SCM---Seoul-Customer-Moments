@@ -99,5 +99,12 @@
   "channel": "push",
   "text": "(광고)[하늘마켓] 아직 안 보셨나요? 이번 주 혜택 마감 2시간 전!",
   "en": "Haven't looked yet? This week's offer ends in 2 hours!"
+ },
+ {
+  "id": "nudge_4",
+  "slot": "nudge",
+  "channel": "push",
+  "text": "(광고)[하늘마켓] 주말 장보기, 지금 담아 두시면 토요일 아침에 받아보실 수 있어요.",
+  "en": "Planning the weekend shop? Add it now and get it on Saturday morning."
  }
 ]

@@ -46,7 +46,7 @@ HARD_CEILING = 2000
 BASE_ACTIONS = ["open_and_click", "open_only", "ignore", "unsubscribe"]
 MESSAGES = json.loads((ROOT / "season2" / "messages.json").read_text())
 BY_ID = {m["id"]: m for m in MESSAGES}
-NUDGES = ["nudge_1", "nudge_2", "nudge_3"]
+NUDGES = ["nudge_1", "nudge_2", "nudge_3", "nudge_4"]   # enough to fill a 5-message week without the preference message
 
 SYSTEM = (
     "You play one fictional customer in a closed simulation. Stay in character. "
