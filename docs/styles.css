@@ -240,3 +240,7 @@ textarea { font:inherit; color:var(--ink); background:var(--page); border:1px so
 footer { color:var(--mute); font-size:.82rem; max-width:78ch }
 footer a { color:inherit; text-underline-offset:2px }
 .tip { position:fixed; z-index:10; pointer-events:none; background:var(--ink); color:var(--page); font-size:.78rem; line-height:1.35; padding:4px 8px; border-radius:6px; max-width:260px }
+
+#value-panel h2.sub { margin-top:16px; padding-top:14px; border-top:1px solid var(--line) }
+#value-panel td.neg { color:var(--s-exit); font-weight:600 }
+#value-panel .tbl td:first-child, #value-panel .tbl th:first-child { display:none }

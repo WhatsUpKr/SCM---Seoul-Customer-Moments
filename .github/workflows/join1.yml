@@ -64,6 +64,8 @@ jobs:
           python join1/run.py --agents ${{ inputs.agents }} --holdout ${{ inputs.holdout }} --message-holdout ${{ inputs.message_holdout }} --max-calls 1500
           python join1/measure.py | tee -a "$GITHUB_STEP_SUMMARY"
           python join1/value.py | tee -a "$GITHUB_STEP_SUMMARY"
+          pip install --quiet numpy
+          python join1/scale.py | tee -a "$GITHUB_STEP_SUMMARY"
           python viewer/build.py
       - name: Commit results
         run: |

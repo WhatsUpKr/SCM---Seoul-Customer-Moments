@@ -26,6 +26,9 @@ def build(tag: str = "live") -> dict:
     messages = json.loads((ROOT / "join1" / "messages.json").read_text())
     report_path = out / f"join1_{tag}_report.json"
     report = json.loads(report_path.read_text()) if report_path.exists() else {}
+    value_path, scale_path = out / f"value_{tag}_report.json", out / f"scale_{tag}_report.json"
+    value = json.loads(value_path.read_text()) if value_path.exists() else None
+    scale = json.loads(scale_path.read_text()) if scale_path.exists() else None
     return {
         "run": {"tag": tag, **meta},
         "agents": [asdict(a) for a in agents],
@@ -37,6 +40,9 @@ def build(tag: str = "live") -> dict:
         "measure": {**measure(agents, reactions, meta["seed"], meta.get("purchase_rule", "v1")), "run": tag},
         "rule": {"base_buy": BASE_BUY, "click_lift": CLICK_LIFT, "exit_keep": EXIT_KEEP},
         "checks": {k: report.get(k) for k in ("verdict", "passed", "sensitivity", "diversity", "exits")},
+        # join1/value.py and join1/scale.py: value against silence, and the base a test needs
+        "value": value and {k: value[k] for k in ("week", "messages", "sensitivity", "parameters")},
+        "scale": scale and {k: scale[k] for k in ("share_silent", "rows")},
     }
 
 

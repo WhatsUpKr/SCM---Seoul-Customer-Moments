@@ -1,0 +1,96 @@
+{
+ "run": "live",
+ "share_silent": 0.2,
+ "unit": "purchases per 1,000 messaged customers",
+ "source_agents": 241,
+ "rows": [
+  {
+   "customers": 300,
+   "tests": 500,
+   "truth_per_1000": 14.71,
+   "click_per_1000": 312.4,
+   "estimate_p5": -102.5,
+   "estimate_p95": 132.0,
+   "right_sign_confident": 0.044,
+   "wrong_sign_confident": 0.012,
+   "inconclusive": 0.944
+  },
+  {
+   "customers": 1000,
+   "tests": 500,
+   "truth_per_1000": 13.59,
+   "click_per_1000": 310.4,
+   "estimate_p5": -54.7,
+   "estimate_p95": 79.4,
+   "right_sign_confident": 0.058,
+   "wrong_sign_confident": 0.01,
+   "inconclusive": 0.932
+  },
+  {
+   "customers": 3000,
+   "tests": 500,
+   "truth_per_1000": 13.56,
+   "click_per_1000": 311.8,
+   "estimate_p5": -26.0,
+   "estimate_p95": 48.9,
+   "right_sign_confident": 0.074,
+   "wrong_sign_confident": 0.006,
+   "inconclusive": 0.92
+  },
+  {
+   "customers": 10000,
+   "tests": 500,
+   "truth_per_1000": 13.71,
+   "click_per_1000": 310.9,
+   "estimate_p5": -5.0,
+   "estimate_p95": 33.3,
+   "right_sign_confident": 0.194,
+   "wrong_sign_confident": 0.002,
+   "inconclusive": 0.804
+  },
+  {
+   "customers": 30000,
+   "tests": 500,
+   "truth_per_1000": 13.77,
+   "click_per_1000": 311.5,
+   "estimate_p5": 1.7,
+   "estimate_p95": 25.6,
+   "right_sign_confident": 0.488,
+   "wrong_sign_confident": 0.0,
+   "inconclusive": 0.512
+  },
+  {
+   "customers": 100000,
+   "tests": 400,
+   "truth_per_1000": 13.78,
+   "click_per_1000": 311.2,
+   "estimate_p5": 7.2,
+   "estimate_p95": 20.3,
+   "right_sign_confident": 0.94,
+   "wrong_sign_confident": 0.0,
+   "inconclusive": 0.06
+  },
+  {
+   "customers": 300000,
+   "tests": 133,
+   "truth_per_1000": 13.76,
+   "click_per_1000": 311.5,
+   "estimate_p5": 10.2,
+   "estimate_p95": 17.3,
+   "right_sign_confident": 1.0,
+   "wrong_sign_confident": 0.0,
+   "inconclusive": 0.0
+  },
+  {
+   "customers": 1000000,
+   "tests": 50,
+   "truth_per_1000": 13.75,
+   "click_per_1000": 311.3,
+   "estimate_p5": 11.6,
+   "estimate_p95": 15.8,
+   "right_sign_confident": 1.0,
+   "wrong_sign_confident": 0.0,
+   "inconclusive": 0.0
+  }
+ ]
+}

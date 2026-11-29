@@ -70,3 +70,25 @@ class Value(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Expected(unittest.TestCase):
+    def test_expected_truth_matches_many_draws(self):
+        agents = make_population(150, 9, 0.2)
+        live = [a for a in agents if not a.holdout]
+        r = week(agents, {(a.id, m["id"]) for a in live[::2] for m in MESSAGES[:2]}, {(a.id, "m5_third_push") for a in live[::7]})
+        c, d = V.expected_truth(agents, r, "v2")
+        draws = [V.truth_net(agents, r, s, "v2") for s in range(400)]
+        self.assertAlmostEqual(sum(x[0] for x in draws) / 400, c, delta=0.6)
+        self.assertAlmostEqual(sum(x[1] for x in draws) / 400, d, delta=0.4)
+
+
+class Scale(unittest.TestCase):
+    def test_bigger_bases_see_more(self):
+        import join1.scale as S
+        agents = make_population(300, 11, 0.2)
+        live = [a for a in agents if not a.holdout]
+        r = week(agents, {(a.id, "m1_promo") for a in live})
+        rows = S.run(S.profiles(agents, r), sizes=(500, 50_000), seed=1, budget=2_000_000)
+        self.assertGreater(rows[1]["right_sign_confident"], rows[0]["right_sign_confident"])
+        self.assertLess(rows[1]["estimate_p95"] - rows[1]["estimate_p5"], rows[0]["estimate_p95"] - rows[0]["estimate_p5"])

@@ -3,20 +3,24 @@
  "week": {
   "rule": "v2",
   "messaged": 241,
-  "caused": 2,
-  "destroyed": 3,
+  "caused": 4.52,
+  "destroyed": 1.2,
+  "drawn_caused": 2,
+  "drawn_destroyed": 3,
   "margin_per_order": 12440,
   "messages_sent": 978,
   "sending_cost": 6095,
   "exits": 8,
-  "net_before_exits": -18535,
-  "weekly_net_per_customer": -76.9,
+  "net_before_exits": 35191,
+  "weekly_net_per_customer": 146.0,
   "by_horizon": {
-   "13": -18535,
-   "26": -18535,
-   "52": -18535
+   "13": 20005,
+   "26": 4819,
+   "52": -25553
   },
-  "verdict": "destroys value before counting unsubscribes"
+  "breakeven_contact_value": 4399,
+  "breakeven_weeks": 30.1,
+  "verdict": "creates value only if a reachable customer is worth less than 4,399 KRW (30.1 weeks)"
  },
  "messages": [
   {
@@ -25,14 +29,15 @@
    "sent": 194,
    "cost": 107,
    "exits": 0,
-   "true_marginal_purchases": 1,
-   "net_before_exits": 12333,
+   "true_marginal_purchases": 1.7,
+   "net_before_exits": 21041,
    "brand_estimate": 12.8,
    "brand_ci95": [
     -17.0,
     42.7
    ],
-   "withheld": 47
+   "withheld": 47,
+   "net_with_exits_26w": 21041
   },
   {
    "message": "m2_reminder",
@@ -40,14 +45,15 @@
    "sent": 191,
    "cost": 0,
    "exits": 0,
-   "true_marginal_purchases": 0,
-   "net_before_exits": 0,
+   "true_marginal_purchases": 0.2,
+   "net_before_exits": 2488,
    "brand_estimate": -15.7,
    "brand_ci95": [
     -45.3,
     13.9
    ],
-   "withheld": 50
+   "withheld": 50,
+   "net_with_exits_26w": 2488
   },
   {
    "message": "m3_moment",
@@ -55,14 +61,15 @@
    "sent": 196,
    "cost": 5880,
    "exits": 2,
-   "true_marginal_purchases": -1,
-   "net_before_exits": -18320,
+   "true_marginal_purchases": 0.53,
+   "net_before_exits": 713,
    "brand_estimate": -39.2,
    "brand_ci95": [
     -70.5,
     -8.0
    ],
-   "withheld": 45
+   "withheld": 45,
+   "net_with_exits_26w": -6879
   },
   {
    "message": "m4_content",
@@ -70,14 +77,15 @@
    "sent": 200,
    "cost": 0,
    "exits": 1,
-   "true_marginal_purchases": 1,
-   "net_before_exits": 12440,
+   "true_marginal_purchases": 1.31,
+   "net_before_exits": 16296,
    "brand_estimate": -10.3,
    "brand_ci95": [
     -44.4,
     23.8
    ],
-   "withheld": 39
+   "withheld": 39,
+   "net_with_exits_26w": 12500
   },
   {
    "message": "m5_third_push",
@@ -85,20 +93,21 @@
    "sent": 197,
    "cost": 108,
    "exits": 5,
-   "true_marginal_purchases": -2,
-   "net_before_exits": -24988,
+   "true_marginal_purchases": -0.6,
+   "net_before_exits": -7572,
    "brand_estimate": 6.1,
    "brand_ci95": [
     -26.3,
     38.5
    ],
-   "withheld": 41
+   "withheld": 41,
+   "net_with_exits_26w": -26552
   }
  ],
  "power": {
   "purchase_rate": 0.415,
-  "true_lift_points": -0.41,
-  "n_per_arm_for_true_lift": null,
+  "true_lift_points": 1.38,
+  "n_per_arm_for_true_lift": 20073,
   "this_run": {
    "messaged": 241,
    "silent": 59
@@ -113,9 +122,9 @@
  },
  "sensitivity": {
   "settings": 324,
-  "share_creating_value": 0.28,
-  "net_min": -64035,
-  "net_max": 50130,
+  "share_creating_value": 0.56,
+  "net_min": -86447,
+  "net_max": 67676,
   "varied": "click lift 0.10-0.40, exit keep 0.5-0.9, kakao 25-35, basket 20-60k, margin 25-31.1%, horizon 13-52 weeks"
  },
  "parameters": {

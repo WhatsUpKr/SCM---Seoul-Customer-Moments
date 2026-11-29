@@ -64,8 +64,34 @@ def margin(basket=BASKET_KRW, gross=GROSS_MARGIN):
     return basket * gross
 
 
+def expected_truth(agents, reactions, rule, drop=None):
+    """Purchases caused and destroyed among messaged customers, averaged over the
+    purchase dice (exact, no simulation). This is the value of the week as played;
+    a single draw of the dice (truth_net) can land far from it with 241 customers.
+    """
+    by = {}
+    for r in reactions:
+        if r["message"] != drop:
+            by.setdefault(r["agent"], []).append(r)
+    caused = destroyed = 0.0
+    for a in agents:
+        if a.holdout:
+            continue
+        rs = by.get(a.id, [])
+        if a.would_buy_anyway:
+            destroyed += (1 - M.EXIT_KEEP) if any(r.get("exited") for r in rs) else 0.0
+            continue
+        lift = M.CLICK_LIFT * (0.5 + a.relationship_capital)
+        clicks = sum(r["action"] == "open_and_click" for r in rs)
+        if rule == "v1":
+            caused += min(lift, 1 - M.BASE_BUY) if clicks else 0.0
+        else:
+            caused += (1 - M.BASE_BUY) * (1 - (1 - lift) ** clicks)
+    return caused, destroyed
+
+
 def truth_net(agents, reactions, seed, rule, drop=None):
-    """Purchases caused minus destroyed among messaged customers (hidden truth)."""
+    """Purchases caused minus destroyed among messaged customers, for the run's one draw of the dice."""
     caused = destroyed = 0
     for r in M.per_agent(agents, reactions, seed, rule, drop):
         if r["holdout"]:
@@ -93,14 +119,16 @@ def exits(reactions, message_id=None):
 
 def week_value(agents, reactions, meta, messages, basket=BASKET_KRW, gross=GROSS_MARGIN, horizons=HORIZONS):
     rule = meta.get("purchase_rule", "v1")
-    caused, destroyed = truth_net(agents, reactions, meta["seed"], rule)
+    caused, destroyed = expected_truth(agents, reactions, rule)
+    drawn = truth_net(agents, reactions, meta["seed"], rule)
     messaged = sum(not a.holdout for a in agents)
     n_sent, cost = sends(reactions, messages)
     n_exit = exits(reactions)
     m = margin(basket, gross)
     before_exits = (caused - destroyed) * m - cost
     weekly_per_customer = before_exits / messaged
-    out = {"rule": rule, "messaged": messaged, "caused": caused, "destroyed": destroyed,
+    out = {"rule": rule, "messaged": messaged, "caused": round(caused, 2), "destroyed": round(destroyed, 2),
+           "drawn_caused": drawn[0], "drawn_destroyed": drawn[1],
            "margin_per_order": round(m), "messages_sent": n_sent, "sending_cost": round(cost),
            "exits": n_exit, "net_before_exits": round(before_exits),
            "weekly_net_per_customer": round(weekly_per_customer, 1),
@@ -126,13 +154,13 @@ def per_message(agents, reactions, meta, messages, basket=BASKET_KRW, gross=GROS
     rule = meta.get("purchase_rule", "v1")
     seed = meta["seed"]
     m = margin(basket, gross)
-    c_all, d_all = truth_net(agents, reactions, seed, rule)
+    c_all, d_all = expected_truth(agents, reactions, rule)
     rows_all = {r["agent"]: r for r in M.per_agent(agents, reactions, seed, rule)}
     out = []
     for msg in messages:
         k = msg["id"]
-        c, d = truth_net(agents, reactions, seed, rule, drop=k)
-        marginal = (c_all - d_all) - (c - d)
+        c, d = expected_truth(agents, reactions, rule, drop=k)
+        marginal = round((c_all - d_all) - (c - d), 2)
         n, cost = sends(reactions, messages, k)
         ex = exits(reactions, k)
         row = {"message": k, "channel": msg["channel"], "sent": n, "cost": round(cost),
@@ -173,7 +201,7 @@ def power_table(agents, reactions, meta):
     t = [r for r in rows if not r["holdout"]]
     c = [r for r in rows if r["holdout"]]
     p = sum(r["treated"] for r in t) / len(t)
-    caused, destroyed = truth_net(agents, reactions, meta["seed"], meta.get("purchase_rule", "v1"))
+    caused, destroyed = expected_truth(agents, reactions, meta.get("purchase_rule", "v1"))
     true_lift = (caused - destroyed) / len(t)
     out = {"purchase_rate": round(p, 3), "true_lift_points": round(100 * true_lift, 2),
            "n_per_arm_for_true_lift": n_per_arm(p, true_lift) if true_lift > 0 else None,
@@ -210,6 +238,9 @@ def main():
     tag, agents, reactions, meta, messages = load()
     week = week_value(agents, reactions, meta, messages)
     msgs = per_message(agents, reactions, meta, messages)
+    reach = max(week["weekly_net_per_customer"], 0) * 26      # a lost contact, priced at half a year
+    for r in msgs:
+        r["net_with_exits_26w"] = round(r["net_before_exits"] - r["exits"] * reach)
     power = power_table(agents, reactions, meta)
     sens = sensitivity(agents, reactions, meta, messages)
     report = {"run": tag, "week": week, "messages": msgs, "power": power, "sensitivity": sens,
@@ -220,15 +251,16 @@ def main():
     L = [f"## Value of the messages against silence ({tag} run, purchase rule {week['rule']})", "",
          f"- Margin per order: {week['margin_per_order']:,} KRW. Sending cost of the week: "
          f"{week['sending_cost']:,} KRW for {week['messages_sent']} messages.",
-         f"- Truth: {week['caused']} purchases caused, {week['destroyed']} destroyed; "
+         f"- Truth, averaged over the purchase dice: {week['caused']} purchases caused, {week['destroyed']} destroyed "
+         f"(this run's single draw: {week['drawn_caused']} and {week['drawn_destroyed']}); "
          f"{week['exits']} customers unsubscribed.",
          f"- Net before unsubscribes: {week['net_before_exits']:,} KRW. Verdict: {week['verdict']}.",
-         "", "| Message | Channel | Sent | Cost (KRW) | Unsubscribes | True extra purchases | Brand estimate (95% range) |",
-         "|---|---|---|---|---|---|---|"]
+         "", "| Message | Channel | Sent | Cost (KRW) | Unsubscribes | True extra purchases | Net, unsubscribes at 26 weeks (KRW) | Brand estimate (95% range) |",
+         "|---|---|---|---|---|---|---|---|"]
     for r in msgs:
         est = f"{r['brand_estimate']} ({r['brand_ci95'][0]} to {r['brand_ci95'][1]})" if "brand_estimate" in r else "no silent group"
         L.append(f"| {r['message']} | {r['channel']} | {r['sent']} | {r['cost']:,} | {r['exits']} | "
-                 f"{r['true_marginal_purchases']} | {est} |")
+                 f"{r['true_marginal_purchases']} | {r['net_with_exits_26w']:,} | {est} |")
     L += ["", f"- Purchase rate {power['purchase_rate']:.0%}, true lift {power['true_lift_points']} points. "
           f"To detect it: {power['n_per_arm_for_true_lift'] or 'n/a'} customers per group "
           f"(this run: {power['this_run']['messaged']} messaged, {power['this_run']['silent']} silent; "
