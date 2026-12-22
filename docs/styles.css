@@ -30,6 +30,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .small { font-size:.84rem; color:var(--mute) }
 .num { font-variant-numeric:tabular-nums }
 [hidden] { display:none !important }
+/* Until the recorded week has arrived, only the title and one line are shown: no empty panels, no dead buttons. */
+.loading .layout, .loading .wide, .loading footer { display:none }
+body:not(.loading) .loadnote { display:none }
+.loadnote { color:var(--mute); font-size:.9rem }
+.loadnote span { display:block }
+.loadnote::after { content:""; display:block; height:3px; width:min(260px, 60%); margin-top:10px; border-radius:3px; background:linear-gradient(90deg, var(--brand) 40%, var(--soft) 40%); background-size:250% 100%; animation:loadbar 1.4s linear infinite }
+@keyframes loadbar { from { background-position:100% 0 } to { background-position:-67% 0 } }
+@media (prefers-reduced-motion: reduce) { .loadnote::after { animation:none } }
+footer .by { margin:0 0 4px }
 q { quotes:"“" "”" }
 
 header { display:flex; flex-direction:column; gap:6px }

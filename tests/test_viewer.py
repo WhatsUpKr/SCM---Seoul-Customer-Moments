@@ -23,6 +23,7 @@ class Viewer(unittest.TestCase):
     def test_bundle_is_one_self_contained_file(self):
         html = bundle()
         self.assertNotIn('src="js/', html)
+        self.assertNotRegex(html, r'rel="(modulepreload|preload)"')
         self.assertNotIn('href="styles.css"', html)
         self.assertNotRegex(html, r"(?m)^\s*(import|export)\s")
         self.assertIn('"agents"', html)
