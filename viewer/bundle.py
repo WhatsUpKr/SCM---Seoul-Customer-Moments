@@ -47,6 +47,7 @@ def bundle() -> str:
     js = "\n".join(module(n, s) for n, s in order)
     html = (DOCS / "index.html").read_text()
     data = json.dumps(json.loads((DOCS / "data.json").read_text()), ensure_ascii=False).replace("</", "<\\/")
+    html = re.sub(r'^<link rel="(?:modulepreload|preload)"[^>]*>\n', "", html, flags=re.M)   # everything is inlined: nothing left to fetch early
     html = html.replace('<link rel="stylesheet" href="styles.css">', "<style>\n" + (DOCS / "styles.css").read_text() + "</style>")
     html = html.replace('<script id="scm-data" type="application/json"></script>',
                         '<script id="scm-data" type="application/json">' + data + "</script>")

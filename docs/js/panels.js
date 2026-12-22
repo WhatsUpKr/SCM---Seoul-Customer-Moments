@@ -234,7 +234,7 @@ const SOURCES = [["Blake, Nosko & Tadelis, Econometrica (2015)", "https://www.nb
   ["Lewis & Rao, Quarterly Journal of Economics (2015)", "https://doi.org/10.1093/qje/qjv023"],
   ["Braze: Global Control Group", "https://www.braze.com/docs/user_guide/audience/global_control_group"],
   ["Airship: Holdout Experiments", "https://www.airship.com/docs/guides/experimentation/holdout-experiments/"]];
-const STACK_DONE = 4;     // steps of the stack that are built and checked; the rest is next
+const STACK_DONE = 5;     // steps of the stack that are built and checked; the rest is next
 const round2 = x => { const p = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };
 export function renderShort(world) {
   const i = insights(world), share = .3, plan = holdoutPlan({ n: i.n, share, base: i.base, lift: 0 }), need = holdoutPlan({ n: i.n, share, base: i.base, lift: .02 }).need;

@@ -104,7 +104,7 @@ function wire() {
 }
 
 function start(data, saved) {
-  world = prepare(data); city = createCity($("city"), $("stage"));
+  world = prepare(data); document.body.classList.remove("loading"); city = createCity($("city"), $("stage"));   // shown first: the map measures itself
   let stored = null; try { stored = localStorage.getItem("scm-lang"); } catch { /* no storage */ }
   setLang(saved.lang || stored || ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en"));
   document.documentElement.lang = getLang();
@@ -121,4 +121,4 @@ function start(data, saved) {
 const inline = $("scm-data").textContent.trim();
 (inline ? Promise.resolve(JSON.parse(inline)) : fetch("data.json").then(r => r.json()))
   .then(data => { const hot = window.claude && window.claude.hot; if (hot && hot.ready) hot.ready(s => start(data, s || {})); else start(data, (hot && hot.data) || {}); })
-  .catch(err => { $("msg").innerHTML = `<h2>${t("loadFail")}</h2><p class="small">${t("loadHelp")}</p>`; console.error(err); });
+  .catch(err => { document.body.classList.remove("loading"); $("msg").innerHTML = `<h2>${t("loadFail")}</h2><p class="small">${t("loadHelp")}</p>`; console.error(err); });

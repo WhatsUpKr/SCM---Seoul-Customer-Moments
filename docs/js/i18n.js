@@ -182,7 +182,7 @@ const en = {
       ["Collect", "Segment receives only what a brand could see: delivered, opened, clicked, unsubscribed."],
       ["Analyse", "Segment forwards the same events to Amplitude, ready for funnels and cohorts."],
       ["Store", "BigQuery keeps two datasets apart: the brand's view, and the hidden truth used to grade it."],
-      ["Activate", "Hightouch and OneSignal will choose the next message from the data."]],
+      ["Activate", "BigQuery builds the audience of residents with a new address, and a script passes it to OneSignal as tags. No message is sent yet."]],
     done: "done", next: "next",
   },
   live: {
@@ -214,6 +214,7 @@ const en = {
   limitNoLift: v => `In this run none of the ${v.n} residents without a plan clicked, so the purchase rule had no purchase to credit to the messages. A truth of 0 was the only possible outcome.`,
   limitKorea: "The messages do not follow Korean rules for advertising messages yet: no (광고) label and no opt-out line.",
   checksTitle: v => `Sanity checks on this run: ${v.p}/${v.n}`, checksNone: "No check report in this data file.", pass: "Pass", fail: "Fail",
+  by: "Built by Dorian, CRM and martech in Paris, moving to Seoul in 2027.", cv: "My CV, told as a webtoon",
   footer: "Code, run logs and method:", fiction: "Haneul Market and its residents are fictional.",
   loadFail: "The run data did not load", loadHelp: "Run python viewer/build.py to create docs/data.json, then reload.",
 };
@@ -399,7 +400,7 @@ const ko = {
       ["수집", "Segment에는 브랜드가 볼 수 있는 것만 들어갑니다: 발송, 열람, 클릭, 수신 거부."],
       ["분석", "Segment가 같은 이벤트를 Amplitude로 전달해 퍼널과 코호트 분석에 쓸 수 있습니다."],
       ["저장", "BigQuery에는 두 데이터셋을 분리해 둡니다. 브랜드가 보는 데이터와, 채점에만 쓰는 숨은 정답입니다."],
-      ["활성화", "Hightouch와 OneSignal이 데이터를 바탕으로 다음 메시지를 고르게 됩니다."]],
+      ["활성화", "BigQuery에서 주소가 새로 바뀐 주민 타겟을 만들고, 스크립트가 태그로 OneSignal에 전달합니다. 실제 메시지는 아직 보내지 않습니다."]],
     done: "완료", next: "다음 단계",
   },
   live: {
@@ -431,6 +432,7 @@ const ko = {
   limitNoLift: v => `이번 실행에서는 구매 계획이 없던 주민 ${v.n}명 중 아무도 클릭하지 않았습니다. 그래서 구매 규칙상 메시지가 만든 구매는 나올 수 없었고, 정답 0건은 유일하게 가능한 결과였습니다.`,
   limitKorea: "메시지 문구가 아직 한국의 광고성 정보 전송 규정을 따르지 않습니다. (광고) 표기와 수신거부 안내가 없습니다.",
   checksTitle: v => `이번 실행의 점검 결과: ${v.p}/${v.n}`, checksNone: "이 데이터 파일에는 점검 결과가 없습니다.", pass: "통과", fail: "실패",
+  by: "만든 사람: Dorian. 파리에서 CRM·마테크 일을 하고 있으며, 2027년에 서울로 이주합니다.", cv: "웹툰으로 보는 이력서",
   footer: "코드, 실행 기록, 방법론:", fiction: "하늘마켓과 주민들은 모두 가상입니다.",
   loadFail: "실행 데이터를 불러오지 못했습니다", loadHelp: "python viewer/build.py를 실행해 docs/data.json을 만든 뒤 새로 고침해 주세요.",
 };

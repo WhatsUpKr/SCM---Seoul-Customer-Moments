@@ -15,8 +15,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="preload" href="data.json" as="fetch" crossorigin="anonymous">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/model.js">
+<link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/city.js">
+<link rel="modulepreload" href="js/panels.js">
+<link rel="modulepreload" href="js/lab.js">
+<link rel="modulepreload" href="js/live.js">
+<link rel="modulepreload" href="js/value.js">
+<link rel="modulepreload" href="js/season2.js">
 </head>
-<body>
+<body class="loading">
 <main>
   <header>
     <div class="top"><p class="eyebrow">Seoul Customer Moments</p><button type="button" class="btn sm" id="lang">한국어</button></div>
@@ -24,6 +34,7 @@
     <p class="lede" id="lede"></p>
     <p class="pills"><span class="pill" data-i18n="sim">Simulation. Nobody here is a real customer.</span><span class="pill" id="runpill" hidden></span></p>
   </header>
+  <p class="loadnote" role="status">Loading the recorded week… <span lang="ko">기록된 한 주를 불러오는 중입니다…</span></p>
 
   <section class="panel ask" id="saturday" hidden></section>
 
@@ -146,10 +157,10 @@
    </div>
   </div>
 
-  <footer><span data-i18n="footer"></span> <a href="https://github.com/WhatsUpKr/SCM---Seoul-Customer-Moments">github.com/WhatsUpKr/SCM---Seoul-Customer-Moments</a>. <span data-i18n="fiction"></span></footer>
+  <footer><p class="by"><span data-i18n="by"></span> <a href="https://claude.ai/artifact/FscghcBrFZu36JnW6cwwhM" data-i18n="cv"></a></p><span data-i18n="footer"></span> <a href="https://github.com/WhatsUpKr/SCM---Seoul-Customer-Moments">github.com/WhatsUpKr/SCM---Seoul-Customer-Moments</a>. <span data-i18n="fiction"></span></footer>
 </main>
 <div class="tip" id="tip" role="tooltip" hidden></div>
-<noscript><p style="padding:16px">This page replays a simulation and needs JavaScript. The code and results are at github.com/WhatsUpKr/SCM---Seoul-Customer-Moments.</p></noscript>
+<noscript><style>.loadnote { display:none }</style><p style="padding:16px">This page replays a simulation and needs JavaScript. The code and results are at github.com/WhatsUpKr/SCM---Seoul-Customer-Moments.</p></noscript>
 <script id="scm-data" type="application/json"></script>
 <script type="module" src="js/main.js"></script>
 </body>
